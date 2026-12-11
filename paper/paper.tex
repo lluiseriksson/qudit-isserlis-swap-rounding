@@ -1,0 +1,885 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\emergencystretch=1.8em
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\SWAP}{\mathrm{SWAP}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+
+\title{\textbf{Breaking the $1/d^3$ and $1/d^2$ Barriers for 2-Local Qudit Hamiltonians via Isserlis--SWAP Born-Squared Gaussian Rounding}}
+\author{Llu\'is Eriksson\\[4pt]
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish two order-of-magnitude approximation breakthroughs for $2$-local qudit Hamiltonians across all local dimensions $d \ge 2$ and arbitrary weighted interaction graphs $G = (V,E,w)$, unified by a single algebraic mechanism: an exact \emph{Isserlis--SWAP quadratic identity} paired with \emph{constant-denominator soft-clipped Born-squared Gaussian rounding}.
+\begin{enumerate}
+\item \textbf{Breaking the $1/d + \Theta(1/d^3)$ Scaling Barrier for Qudit EPR and Gauge-Flat Bell Hamiltonians (Theorem~\ref{thm:qmdc}):}
+For the qudit EPR/Bell projector Hamiltonian $H = \sum_{e \in E} w_e |\Phi_d\rangle\langle\Phi_d|_e$---and more generally every \emph{gauge-flat} maximally entangled Hamiltonian $H = \sum_{e=(i,j)\in E} w_e |\Phi_{U_e}\rangle\langle\Phi_{U_e}|$ with $U_e = e^{i\phi_e} V_i V_j^\top$ (including arbitrary $U_e \in U(d)$ on every forest)---Jorquera, Kolla, Kordonowy, Sandhu, and Wayland (\emph{Quantum} 10, 2088, April 2026) achieved ratio $1/d$ on general graphs, and Eriksson (\texttt{ARR-2026-71JWR68PWD9XCSRJ}, 2026) surpassed $1/d$ by $\Theta(1/d^3)$. Using an elementary signed-permutation $B_d$-twirling reduction to isotropic single-qudit marginals ($\Sigma_i = I_D$) on the Gram SDP $\mathrm{SDP}_{\mathrm{Gram}}$, an exact $3$-line Isserlis--SWAP quadratic floor $\frac{1}{d}\E[\Tr(Y_1 Y_2^\top)] \ge -\frac{d+2}{d^2-1}$, and polar soft-radial tail decoupling, we lift the approximation ratio by a full $\Theta(d)$ factor across all dimensions:
+\begin{align*}
+\alpha_{\mathrm{EPR}}(d) &> \frac{1}{d} + \frac{1}{8 d^2} \quad (\forall d \ge 3), \qquad
+\alpha_{\mathrm{EPR}}(d) > \frac{1}{d} + \frac{1}{2 d^2} \quad (\forall d \ge 16), \\
+\alpha_{\mathrm{EPR}}(d) &\ge \frac{1}{d} + \frac{4}{5 d^2} - O\!\left(\frac{\sqrt{\ln d}}{d^3}\right).
+\end{align*}
+In particular, we certify $\alpha_{\mathrm{EPR}}(3) > 0.350509$ ($+5.15\%$ above $1/3$), $\alpha_{\mathrm{EPR}}(4) > 0.261787$, and $\alpha_{\mathrm{EPR}}(5) > 0.210932$.
+
+\item \textbf{First Non-Vanishing Constant-Factor Improvement Above $1/d^2$ for General Positive-Term $2$-Local Qudit Hamiltonians (Theorem~\ref{thm:general}):}
+For completely general positive-term $2$-local qudit Hamiltonians $H = \sum_{e \in E} w_e P_e + \sum_{i \in V} h_i$ ($P_e \succeq 0$, $h_i \succeq 0$, arbitrary Schmidt spectra and ranks, \emph{zero symmetry assumptions}), prior all-$d$ guarantees surpassed the trivial maximally mixed ratio $1/d^2$ only by a vanishing additive margin $+\Theta(1/d^3)$. Coupling a polynomial-time $2$-qudit locally consistent SDP ($\rho_{ij} \succeq 0 \implies \Tr(M M^\top) \le D$) with a $1$-line Schmidt--marginal inequality, a generalized weighted Isserlis--SWAP floor $q_{\mathrm{conn}}(S) \ge -(d^2+4d)/D$, exact cancellation of $1$-local drift against anisotropic Born-squared mean, and anisotropic weighted-$\chi^2$ MGF concentration, we prove that a \emph{single pure product-state algorithm} achieves a non-vanishing constant-factor improvement over $1/d^2$ across all $d \ge 3$:
+\begin{align*}
+\alpha_{\mathrm{gen}}(d) &> \frac{11}{10\, d^2} \quad (\forall d \ge 3), \qquad
+\alpha_{\mathrm{gen}}(d) > \frac{5}{4\, d^2} \quad (\forall d \ge 30), \\
+\alpha_{\mathrm{gen}}(d) &\ge \frac{37}{21\, d^2} - O\!\left(\frac{\sqrt{\ln d}}{d^{5/2}}\right),
+\end{align*}
+where $\frac{37}{21} \approx 1.7619$.
+
+\item \textbf{Gram-SDP Sharpness and Partial-Transpose Separation (Theorem~\ref{thm:sharp}):}
+For every even $d \ge 2$ and standard symplectic matrix $J \in O(d)$ ($J^\top = -J$, $J^2 = -I_d$), the orthogonal Gram-SDP correlation block $M_J^{\mathrm{SDP}} := O_J O_{I_d} \in O(D)$ (feasible for $\mathrm{SDP}_{\mathrm{Gram}}$, corresponding to the non-PSD partial transpose $(|\Phi_J\rangle\langle\Phi_J|)^{\top_2}$) attains exact quadratic residue $-\frac{d^2-4}{(d-1)(d^2-1)} = -\frac{1}{d} - \frac{1}{d^2} + O(d^{-3})$, matching our universal Isserlis--SWAP floor $-\frac{d+2}{d^2-1}$ to leading order $-1/d$. By contrast, the physical symplectic singlet $|\Phi_J\rangle\langle\Phi_J|$ ($M = O_J$, feasible for $\mathrm{SDP}_{\mathrm{loc}}$) attains $-\frac{d^2-4}{(d^2-1)^2} = -\Theta(1/d^2)$, revealing an exact $\Theta(d)$ partial-transpose separation.
+\end{enumerate}
+All proofs (including a self-contained reproduction of the Qudit Edmonds--Blossom Matching Law) are given in full in the text. Every finite-$d$ rational table, exact $\Q(i)$ algebraic check (\texttt{C00}--\texttt{C03}), and universal all-$d$ rational-tail bound (\texttt{C04}--\texttt{C09}) is verified by an AST-audited zero-float exact-$\Q$ certifier and $11/11$ adversarial \texttt{pytest} checks; all scalar SOS optimums, algebraic factorizations, monotonicity lemmas, and all-$d$ polynomial-tail schedules are formally machine-checked in standalone \texttt{Init}-only Lean~4.36.0 ($0$ \texttt{sorryAx}, $0$ \texttt{native\_decide}, $0$ \texttt{Classical.choice}, \texttt{-DwarningAsError=true}).
+\end{abstract}
+
+\section{Introduction}
+
+Approximating the maximum eigenvalue $\lambda_{\max}(H)$ of a $2$-local quantum Hamiltonian on $(\C^d)^{\otimes n}$ is a canonical QMA-hard optimization problem~\cite{GK12,GP19,PT22,LP24}. For qubits ($d=2$), intensive progress over the past decade has pushed polynomial-time semidefinite programming (SDP) approximation ratios well beyond the product-state threshold $1/2$ for Quantum Max-Cut~\cite{GP19,AGM20,LP24} and well beyond the maximally mixed baseline $1/4$ for general positive-term $2$-local Hamiltonians with arbitrary $1$-local fields~\cite{PT22,Eri26qubit}.
+
+For higher local dimensions $d \ge 3$ (qudits), two distinct generalizations of Quantum Max-Cut have been studied. Carlson, Jorquera, Kolla, Kordonowy, and Wayland~\cite{CJK+23} initiated the study of the $\mathrm{SU}(d)$-Heisenberg/antisymmetric-SWAP model (often called Quantum Max-$d$-Cut, further analyzed via noncommutative polynomial optimization by Klep, \v{S}trekelj, and Vol\v{c}i\v{c}~\cite{KSV26}), where the maximally mixed baseline is $\frac{d-1}{2d}$. Separately, for the \emph{qudit EPR/Bell projector model} $H = \sum_{e \in E} w_e |\Phi_{U_e}\rangle\langle\Phi_{U_e}|$---which characterizes all rank-one $2$-local qudit projectors without $1$-local fields, and where the maximally mixed state $(I_d/d)^{\otimes n}$ achieves only $1/d^2$---Jorquera, Kolla, Kordonowy, Sandhu, and Wayland~\cite{JKK+26} proved in April 2026 via low-degree sum-of-squares monogamy bounds that a matching-based algorithm achieves approximation ratio $1/d$ on general graphs for all $d \ge 2$ (and $1/d + \Theta(1/\Delta)$ on graphs of bounded maximum degree $\Delta$), leaving every dimension $d \ge 3$ on general graphs at the $1/d$ barrier.
+
+Most recently, Eriksson~\cite{Eri26qudit} broke both the $1/d$ and $1/d^2$ barriers across all $d \ge 2$ on general graphs by combining an all-$d$ arbitrary-frame Qudit Edmonds--Blossom matching law with soft radially clipped linear and Born-squared Gaussian rounding, obtaining:
+\begin{itemize}
+\item $\alpha_{\mathrm{arb}}(d) > \frac{1}{d} + \frac{1}{7 d^3}$ (asymptotically $\frac{1}{d} + \frac{1 - o(1)}{d^3}$) for arbitrary-frame Bell projectors $P_{U_e}$, with $\alpha_{\mathrm{arb}}(3) > 0.344389$, $\alpha_{\mathrm{arb}}(4) > 0.256318$, and $\alpha_{\mathrm{arb}}(5) > 0.203745$; and
+\item $\alpha_{\mathrm{gen}}(d) > \frac{1}{d^2} + \frac{1}{7 d^3}$ for general positive-term $2$-local qudit Hamiltonians with arbitrary $1$-local fields.
+\end{itemize}
+Both guarantees in~\cite{Eri26qudit} leave a conspicuous scaling bottleneck: for Bell Hamiltonians the excess above $1/d$ decays as $\Theta(1/d^3)$ rather than $\Theta(1/d^2)$, and for general positive-term Hamiltonians the multiplicative improvement above $1/d^2$ decays as $1 + O(1/d) \to 1$.
+
+\subsection{Why Prior Rounding Hit the \texorpdfstring{$1/d^3$}{1/d3} Wall---and How We Break It}
+
+In linear Bloch rounding $\rho_i^{\mathrm{lin}} = \frac{1}{d}(I_d + \beta \tilde{Z}_i)$, positive semidefiniteness forces $\|\beta \tilde{Z}_i\|_{\op} \le 1$. Because a normalized traceless Gell-Mann Gaussian matrix $Z_i = D^{-1/2}\sum_{a=1}^D g_{i,a} F_a$ ($D = d^2 - 1$) satisfies $\E[\Tr(Z_i^2)] = d$, worst-case deterministic operator-norm control via the Frobenius norm $\|Z_i\|_{\op} \le \sqrt{d-1}\, r_i$ forces $\beta = O(1/\sqrt{d})$, which shrinks the two-site linear signal $\beta^2 \cdot \frac{d^2 x_e - 1}{D}$ by an artificial factor of $1/d$---turning $\Theta(1/d^2)$ into $\Theta(1/d^3)$ for Bell projectors at $x_e = 1/d$, and turning $\Theta(1)$ into $\Theta(1/d)$ for general projectors at $x_e = 1$.
+
+Born-squared rounding $\rho_i^{\mathrm{sq}} \propto (I_d + \alpha \tilde{Z}_i)^2$ completely eliminates the Frobenius-norm positivity bottleneck because $(I_d + \alpha \tilde{Z}_i)^2 \succeq 0$ for \emph{every} $\alpha = \Theta(1)$ regardless of $\|Z_i\|_{\op}$. Its sole obstacle is controlling the quartic Gaussian expectation $\E[\Tr(S^{1/2} Y_1 S^{1/2} Y_2^\top)]$ of the traceless quadratic part $Y_i = Z_i^2 - \frac{\Tr(Z_i^2)}{d} I_d$. In~\cite{Eri26qudit}, two effects appeared to kill Born-squared rounding at large $d$: (i) on anisotropic marginals, the disconnected mean $\E[Y_1]\otimes \E[Y_2]$ introduces a $-\Theta(1)$ bias that dominates the $+1/(d+1)$ linear signal at $x_e = 1/d$, and (ii) naive Frobenius bounds on the connected quartic contraction grow as $-O(d)$.
+
+In this paper we resolve both obstacles simultaneously through two exact structural discoveries:
+\begin{enumerate}
+\item \textbf{The Isserlis--SWAP Identity:} Writing the Hermitian correlation operator $K := \sum_{a,b=1}^D M_{ab}\, F_a \otimes F_b^\top$, the connected quartic Isserlis contraction factors \emph{exactly} into a positive Hilbert--Schmidt norm plus a SWAP-twisted trace of $K^2 \succeq 0$:
+\begin{align*}
+\sum_{a,b} \Tr\bigl(S^{1/2} F_a F_b S^{1/2} C_a C_b\bigr) &= \Tr\bigl((S^{1/2}\otimes S^{1/2}) K^2 \,\SWAP\bigr), \\
+\sum_{a,b} \Tr\bigl(S^{1/2} F_a F_b S^{1/2} C_b C_a\bigr) &= \Bigl\|\sum_a F_a S^{1/2} C_a\Bigr\|_F^2 \ge 0.
+\end{align*}
+Since $K^2 \succeq 0$ and $\SWAP \succeq -I_{d^2}$, the connected quadratic residue is immediately bounded below by $-\frac{d+2}{d^2-1} = -\Theta(1/d)$ in the isotropic case ($S = I_d/d$, $\|M\|_{\op} \le 1$) and by $-\frac{d^2+4d}{d^2-1} = -1 - O(1/d)$ for \emph{arbitrary} Schmidt matrix $S \succeq 0$ ($\Tr S = 1$) and \emph{arbitrary} $2$-qudit states $\rho_{12} \succeq 0$ (whose purity enforces $\Tr(M M^\top) \le D$).
+\item \textbf{Isotropic Twirling vs.\ General Sign Cancellation:} For the qudit EPR model $H = \sum_e w_e |\Phi_d\rangle\langle\Phi_d|_e$ and all gauge-flat Bell Hamiltonians, finite signed-permutation $B_d$-twirling eliminates the anisotropic mean identically ($\E[Y_i] = 0$), so $\alpha = \Theta(1)$ yields an unpenalized $\Theta(1/d^2)$ excess above $1/d$. For \emph{general} positive-term $2$-local Hamiltonians (no symmetry at all), we never compete against $1/d$; instead, at the critical point $x_e = 1$ the linear signal is $\Theta(1)$, and a remarkable algebraic cancellation combines the $1$-local drift $\beta_2 y_{\mathrm{loc}}$ with the anisotropic mean $\beta_2^2 y_{\mathrm{mean}}$ into a nonnegative multiple of $d(\Tr(S\rho_1)+\Tr(S\rho_2^\top)) \ge 2 x_e$, collapsing the entire $5$-term Isserlis expansion to a strictly positive linear lower bound in $x_e$ with asymptotic ratio $\frac{37}{21 d^2}$.
+\end{enumerate}
+
+\subsection{Main Results}
+
+Throughout, $G = (V,E,w)$ denotes a finite weighted graph with edge weights $w_e \ge 0$, $|\Phi_d\rangle := d^{-1/2}\sum_{k=0}^{d-1}|kk\rangle$, and $|\Phi_U\rangle := (U \otimes I_d)|\Phi_d\rangle$ for $U \in U(d)$. We call a Bell/EPR Hamiltonian $H = \sum_{e=(i,j)\in E} w_e |\Phi_{U_e}\rangle\langle\Phi_{U_e}|$ \emph{gauge-flat} if there exist local unitaries $\{V_i \in U(d)\}_{i\in V}$ and phases $\{\phi_e \in \R\}_{e \in E}$ such that $U_e = e^{i\phi_e} V_i V_j^\top$ on every edge $e = (i,j) \in E$. This class includes the standard qudit EPR Hamiltonian ($U_e = I_d$) on \emph{every} graph $G$, as well as arbitrary $\{U_e \in U(d)\}$ on every forest, and gauge-flatness is decidable in $O(|E|d^3)$ time by spanning-tree propagation.
+
+\begin{theorem}[Breaking the $1/d + \Theta(1/d^3)$ Barrier for Qudit EPR and Gauge-Flat Bell Hamiltonians]\label{thm:qmdc}
+For every local dimension $d \ge 3$, every weighted graph $G = (V,E,w)$, and every gauge-flat Bell Hamiltonian $H = \sum_{e \in E} w_e |\Phi_{U_e}\rangle\langle\Phi_{U_e}|$, there is a polynomial-time randomized SDP rounding algorithm on $\mathrm{SDP}_{\mathrm{Gram}}$ (mixing constant-denominator soft-clipped Born-squared Gaussian rounding with Edmonds--Blossom Bell matching) that outputs a mixture of product states and matching Bell states with expected energy at least $\alpha_{\mathrm{EPR}}(d)\,\lambda_{\max}(H)$, satisfying:
+\begin{enumerate}
+\item \emph{Universal all-$d$ bounds:}
+\begin{align*}
+\alpha_{\mathrm{EPR}}(d) &> \frac{1}{d} + \frac{1}{8 d^2} \quad (\forall d \ge 3), \qquad
+\alpha_{\mathrm{EPR}}(d) > \frac{1}{d} + \frac{1}{4 d^2} \quad (\forall d \ge 6), \\
+\alpha_{\mathrm{EPR}}(d) &> \frac{1}{d} + \frac{1}{2 d^2} \quad (\forall d \ge 16).
+\end{align*}
+\item \emph{Sharp asymptotic law:}
+\[
+\alpha_{\mathrm{EPR}}(d) \ge \frac{1}{d} + \frac{4}{5 d^2} - O\!\left(\frac{\sqrt{\ln d}}{d^3}\right) \qquad (d \to \infty).
+\]
+\item \emph{Certified finite-$d$ benchmarks:} $\alpha_{\mathrm{EPR}}(3) > 0.350509$ ($+5.15\%$ above $1/3$, via exact $\chi^2_8$ soft tail; $> 0.347347$ via the elementary MGF bound), $\alpha_{\mathrm{EPR}}(4) > 0.261787$, $\alpha_{\mathrm{EPR}}(5) > 0.210932$ (exact $\chi^2_{24}$; $> 0.209706$ via MGF), $\alpha_{\mathrm{EPR}}(10) > 0.104176$, and $\alpha_{\mathrm{EPR}}(100) > 0.010073$ (Table~\ref{tab:thm1}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Constant-Factor Breakthrough Above $1/d^2$ for General Positive-Term $2$-Local Qudit Hamiltonians]\label{thm:general}
+For every local dimension $d \ge 3$, every weighted graph $G = (V,E,w)$, every assignment of arbitrary positive semidefinite $2$-local terms $P_e \succeq 0$ on $(\C^d)^{\otimes 2}$, and arbitrary positive semidefinite $1$-local fields $h_i \succeq 0$ on $\C^d$, the polynomial-time pure product-state algorithm applying constant-denominator soft-clipped Born-squared Gaussian rounding to the $2$-qudit locally consistent degree-$2$ SDP outputs a product state $\bigotimes_{i \in V} \rho_i^{\mathrm{sq}}$ whose expected energy on $H = \sum_{e \in E} w_e P_e + \sum_{i \in V} h_i$ is at least $\alpha_{\mathrm{gen}}(d)\,\lambda_{\max}(H)$, where:
+\begin{enumerate}
+\item \emph{Universal constant-factor bounds across all $d \ge 3$:}
+\[
+\alpha_{\mathrm{gen}}(d) > \frac{11}{10\, d^2} \quad (\forall d \ge 3), \qquad
+\alpha_{\mathrm{gen}}(d) > \frac{5}{4\, d^2} \quad (\forall d \ge 30).
+\]
+(For qubits $d=2$, ratios strictly exceeding $1/4$ are already known: Parekh--Thompson~\cite{PT22} achieved $0.328$ without $1$-local fields, and~\cite{Eri26qubit,Eri26qudit} surpass $1/4$ with arbitrary $1$-local fields.)
+\item \emph{Asymptotic constant factor:}
+\[
+\alpha_{\mathrm{gen}}(d) \ge \frac{37}{21\, d^2} - O\!\left(\frac{\sqrt{\ln d}}{d^{5/2}}\right) \qquad \left(\frac{37}{21} \approx 1.761905,\quad d \to \infty\right).
+\]
+\item \emph{Certified finite-$d$ benchmarks:} $d^2 \alpha_{\mathrm{gen}}(3) > 1.10860$ ($\alpha_{\mathrm{gen}}(3) > 0.123178$), $d^2 \alpha_{\mathrm{gen}}(4) > 1.12949$ ($\alpha_{\mathrm{gen}}(4) > 0.070593$), $d^2 \alpha_{\mathrm{gen}}(5) > 1.14513$, $d^2 \alpha_{\mathrm{gen}}(10) > 1.19582$, and $d^2 \alpha_{\mathrm{gen}}(100) > 1.40041$ (Table~\ref{tab:thm2}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Gram-SDP Sharpness and Partial-Transpose Separation]\label{thm:sharp}
+For every even integer $d \ge 2$, let $J \in O(d)$ be the standard block-diagonal symplectic matrix ($J^\top = -J$, $J^2 = -I_d$), let $O_J \in O(D)$ be the correlation matrix of the physical maximally entangled symplectic singlet $|\Phi_J\rangle = (J \otimes I_d)|\Phi_d\rangle$, and let $M_J^{\mathrm{SDP}} := O_J O_{I_d} \in O(D)$ be the orthogonal correlation matrix of its non-PSD partial transpose $(|\Phi_J\rangle\langle\Phi_J|)^{\top_2} = \frac{1}{d}(J \otimes I_d)\,\SWAP\,(J^\top \otimes I_d)$. Note that $M_J^{\mathrm{SDP}}$ is a valid feasible edge block $\begin{psmallmatrix}I_D & M_J^{\mathrm{SDP}} \\ (M_J^{\mathrm{SDP}})^\top & I_D\end{psmallmatrix} \succeq 0$ of the Gram-only isotropic relaxation $\mathrm{SDP}_{\mathrm{Gram}}$ (which does not enforce $\rho_{ij} \succeq 0$), whereas $O_J$ is feasible for the locally consistent relaxation $\mathrm{SDP}_{\mathrm{loc}}$. Then:
+\begin{enumerate}
+\item[(a)] \emph{Degree-$2$ SDP Sharpness:} For $M = M_J^{\mathrm{SDP}} = O_J O_{I_d}$,
+\[
+q_{\mathrm{conn}}\bigl(I_d/d,\, O_J O_{I_d}\bigr)
+= -\frac{d^2 - 4}{(d - 1)(d^2 - 1)}
+= -\frac{1}{d} - \frac{1}{d^2} + O\!\left(\frac{1}{d^3}\right),
+\]
+matching the universal Isserlis--SWAP lower bound $-\frac{d+2}{d^2-1} = -\frac{1}{d} - \frac{2}{d^2} + O(d^{-3})$ to leading order $-1/d$, with exact second-order gap $\frac{d+2}{(d-1)(d^2-1)} > 0$.
+\item[(b)] \emph{Physical Symplectic Singlet Separation:} For the physical state $|\Phi_J\rangle\langle\Phi_J|$ itself ($M = O_J$),
+\[
+q_{\mathrm{conn}}\bigl(I_d/d,\, O_J\bigr)
+= -\frac{d^2 - 4}{(d^2 - 1)^2}
+= -\frac{1}{d^2} + O\!\left(\frac{1}{d^4}\right).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Comparison with prior polynomial-time approximation guarantees on general graphs across all $d \ge 3$.}
+\label{tab:overview}
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Problem class & Prior baseline~\cite{JKK+26} & Prior all-$d$~\cite{Eri26qudit} & \textbf{This work} \\
+\midrule
+Qudit EPR ($U_e = I_d$) & $1/d$ & $1/d + \frac{1-o(1)}{d^3}$ ($> \frac{1}{d} + \frac{1}{7d^3}$) & $\mathbf{\frac{1}{d} + \frac{4/5 - o(1)}{d^2}}$ ($\mathbf{> \frac{1}{d} + \frac{1}{8d^2}}$ $\forall d \ge 3$) \\
+Gauge-flat Bell $P_{U_e}$ & $1/d$ & $1/d + \frac{1-o(1)}{d^3}$ & $\mathbf{\frac{1}{d} + \frac{4/5 - o(1)}{d^2}}$ ($\mathbf{> \frac{1}{d} + \frac{1}{2d^2}}$ $\forall d \ge 16$) \\
+General $P_e \succeq 0, h_i \succeq 0$ & $1/d^2$ & $1/d^2 + \frac{1}{7d^3}$ ($c(d) \to 1$) & $\mathbf{\frac{37/21 - o(1)}{d^2}}$ ($\mathbf{> \frac{11}{10 d^2}}$ $\forall d \ge 3$, $\mathbf{> \frac{5}{4 d^2}}$ $\forall d \ge 30$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Preliminaries: Gell-Mann Algebra, SDP Relaxations, and Matching}
+
+\subsection{Generalized Gell-Mann Basis and Completeness Identities}
+
+Fix $d \ge 2$ and set $D := d^2 - 1$. Let $\{F_a\}_{a=1}^D$ be an orthonormal basis of traceless Hermitian $d \times d$ matrices scaled so that
+\[
+\Tr(F_a) = 0, \qquad \Tr(F_a F_b) = d\,\delta_{ab} \qquad (1 \le a, b \le D).
+\]
+(Concretely, the standard generalized Gell-Mann matrices scaled by $\sqrt{d/2}$.) Since $\{I_d/\sqrt{d}\}$ together with $\{F_a/\sqrt{d}\}_{a=1}^D$ forms an orthonormal basis of $M_d(\C)$ under the Hilbert--Schmidt inner product $\langle A, B\rangle = \Tr(A^\dagger B)$, the completeness tensor is exact:
+\begin{equation}\label{eq:completeness}
+\sum_{a=1}^D (F_a)_{ij} (F_a)_{kl} = d\,\delta_{il}\delta_{jk} - \delta_{ij}\delta_{kl},
+\qquad\text{equivalently}\qquad
+\sum_{a=1}^D F_a \otimes F_a = d\,\SWAP - I_d \otimes I_d,
+\end{equation}
+where $\SWAP|ij\rangle = |ji\rangle$. Contracting~\eqref{eq:completeness} against any $X \in M_d(\C)$ yields the two identities
+\begin{equation}\label{eq:casimir-adjoint}
+\sum_{a=1}^D F_a^2 = D\, I_d, \qquad
+\sum_{a=1}^D F_a X F_a = d\,\Tr(X)\,I_d - X.
+\end{equation}
+In particular, $\sum_{a=1}^D F_a F_b F_a = -F_b$ for every $b \in \{1,\dots,D\}$ because $\Tr(F_b) = 0$.
+
+For any $U \in U(d)$ and $A, B \in M_d(\C)$, direct expansion of $P_U := |\Phi_U\rangle\langle\Phi_U|$ gives
+\begin{equation}\label{eq:bell-trace}
+\Tr\bigl(P_U (A \otimes B)\bigr) = \frac{1}{d}\Tr\bigl(U^\dagger A U B^\top\bigr),
+\qquad
+P_U = \frac{1}{d^2}\left(I_d \otimes I_d + \sum_{a,b=1}^D (O_U)_{ab}\, F_a \otimes F_b\right),
+\end{equation}
+where $(O_U)_{ab} := \frac{1}{d}\Tr(U^\dagger F_a U F_b^\top)$ is a real orthogonal matrix ($O_U \in O(D)$).
+
+\subsection{Polynomial-Time Degree-2 Locally Consistent SDP and Structural Bounds}
+
+Given an $n$-qudit Hamiltonian $H = \sum_{e=(i,j)\in E} w_e P_e + \sum_{i \in V} h_i$ ($w_e \ge 0$, $P_e \succeq 0$, $h_i \succeq 0$), any $n$-qudit density matrix $\rho \succeq 0$ ($\Tr\rho = 1$) induces single-site marginals $\rho_i = \Tr_{V\setminus\{i\}}(\rho)$, two-site edge marginals $\rho_{ij} = \Tr_{V\setminus\{i,j\}}(\rho)$, local moment blocks $\Sigma^{(i)}_{ab} := \operatorname{Re}\Tr(\rho_i F_a F_b) = \frac{1}{2}\Tr(\rho_i(F_a F_b + F_b F_a))$, and two-site correlation blocks $M^{(ij)}_{ab} := \Tr(\rho_{ij}(F_a \otimes F_b))$ for $i \neq j$. The global real moment matrix $G \in \R^{nD \times nD}$ with diagonal blocks $G_{ii} = \Sigma^{(i)}$ and off-diagonal blocks $G_{ij} = M^{(ij)}$ satisfies $G \succeq 0$ because $G_{(i,a),(j,b)} = \operatorname{Re}\Tr(\rho F_{i,a} F_{j,b})$ is the real part of the Gram matrix of $\{F_{i,a}\rho^{1/2}\}$.
+
+We use two distinct polynomial-time degree-$2$ SDP relaxations, tailored to Theorems~\ref{thm:qmdc} and~\ref{thm:general} respectively:
+\begin{itemize}
+\item \textbf{Isotropic Gram SDP ($\mathrm{SDP}_{\mathrm{Gram}}$, used in Theorem~\ref{thm:qmdc}):} After transforming a gauge-flat Bell Hamiltonian to $U_e = I_d$ and applying Lemma~\ref{lem:bd-twirl}, maximize $\sum_{e=(i,j)\in E} w_e x_e$ over $G \in \R^{nD \times nD}$ and $z \in \R^E$ subject to
+\begin{align}\label{eq:sdp-gram}
+G &\succeq 0, \qquad G_{ii} = I_D\ (\forall i \in V), \qquad x_e = \frac{1 + \Tr(G_{ij} O_{I_d}^\top)}{d^2}, \nonumber\\
+z_e &\ge \max\!\left(0, \frac{d x_e - 1}{d-1}\right), \qquad z \in \mathcal{M}(G),
+\end{align}
+where $\mathcal{M}(G)$ is the Edmonds matching polytope (valid by Corollary~\ref{cor:eb-poly} and separated in exact polynomial time via Padberg--Rao~\cite{PR82}). Crucially, $\mathrm{SDP}_{\mathrm{Gram}}$ enforces $\|G_{ij}\|_{\op} \le 1$ via $G \succeq 0$ and $G_{ii} = I_D$, without imposing $2$-qudit positivity $\rho_{ij} \succeq 0$.
+\item \textbf{Locally Consistent Degree-$2$ SDP ($\mathrm{SDP}_{\mathrm{loc}}$, used in Theorem~\ref{thm:general}):} For general positive-term $H = \sum_{e \in E} w_e P_e + \sum_{i \in V} h_i$, maximize $\sum_{e=(i,j)\in E} w_e \Tr(P_e \rho_{ij}) + \sum_{i\in V} \Tr(h_i \rho_i)$ over $(G, \{\rho_i\}, \{\rho_{ij}\})$ subject to
+\begin{equation}\label{eq:sdp}
+G \succeq 0, \qquad
+\rho_i \succeq 0 \ (\Tr\rho_i = 1), \qquad
+\rho_{ij} \succeq 0 \ (\Tr_j\rho_{ij} = \rho_i,\ \Tr_i\rho_{ij} = \rho_j),
+\end{equation}
+coupled by the linear constraints $G_{ii} = \Sigma(\rho_i)$ and $G_{ij} = M(\rho_{ij})$ for every edge $e = (i,j) \in E$. Both relaxations have $O(n^2 d^4)$ variables and are solvable to precision $\epsilon$ in time $\mathrm{poly}(n, d, \log(1/\epsilon))$.
+\end{itemize}
+
+We collect three elementary structural bounds that drive our main proofs.
+
+\begin{lemma}[Local Covariance Norm, $2$-Qudit Purity, and Schmidt--Marginal Bound]\label{lem:three-bounds}
+For every $d \ge 2$, every single-qudit density matrix $\rho_1 \succeq 0$ ($\Tr\rho_1 = 1$), every $2$-qudit density matrix $\rho_{12} \succeq 0$ ($\Tr\rho_{12} = 1$) with marginals $\rho_1,\rho_2$ and correlation block $M_{ab} = \Tr(\rho_{12}(F_a \otimes F_b))$, and every rank-one projector $P_\psi = |\psi\rangle\langle\psi|$ with Schmidt decomposition $|\psi\rangle = \sum_{k=0}^{d-1} \sqrt{s_k}\,|kk\rangle$ ($S = \mathrm{diag}(s_0,\dots,s_{d-1}) \succeq 0$, $\Tr S = 1$):
+\begin{enumerate}
+\item[(a)] $\Sigma(\rho_1) \succeq 0$, $\Tr(\Sigma(\rho_1)) = D$, and $\|\Sigma(\rho_1)\|_{\op} \le d - 1 < d$.
+\item[(b)] $\Tr(M M^\top) \le D = d^2 - 1$.
+\item[(c)] Writing $x_e := \Tr(P_\psi \rho_{12})$, we have $d\,\Tr(S \rho_1) \ge x_e$ and $d\,\Tr(S \rho_2^\top) \ge x_e$, hence $d\bigl(\Tr(S\rho_1) + \Tr(S\rho_2^\top)\bigr) \ge 2 x_e$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) For any unit vector $u \in \R^D$, $A_u := \sum_{a=1}^D u_a F_a$ is traceless Hermitian with $\Tr(A_u^2) = d\|u\|_2^2 = d$. If $\lambda_1$ is the eigenvalue of $A_u$ of largest magnitude, Cauchy--Schwarz on $\sum_{k=2}^d \lambda_k = -\lambda_1$ gives $d = \sum_{k=1}^d \lambda_k^2 \ge \lambda_1^2(1 + \frac{1}{d-1}) = \frac{d}{d-1}\lambda_1^2$, so $\|A_u\|_{\op}^2 \le d - 1$ and $u^\top \Sigma(\rho_1) u = \Tr(\rho_1 A_u^2) \le (d-1)\Tr(\rho_1) = d-1$. By~\eqref{eq:casimir-adjoint}, $\Tr(\Sigma(\rho_1)) = \Tr(\rho_1 \sum_a F_a^2) = D$.
+
+(b) Expanding $\rho_{12} = \frac{1}{d^2}\bigl(I \otimes I + \sum_a r_{1,a} F_a \otimes I + \sum_b r_{2,b} I \otimes F_b + \sum_{a,b} M_{ab} F_a \otimes F_b\bigr)$ in the orthogonal basis $\{I\otimes I, F_a \otimes I, I \otimes F_b, F_a \otimes F_b\}$ (each element having squared Frobenius norm $d^2$) gives
+\[
+1 \ge \Tr(\rho_{12}^2) = \frac{1}{d^2}\bigl(1 + \|r_1\|_2^2 + \|r_2\|_2^2 + \Tr(M M^\top)\bigr),
+\]
+whence $\Tr(M M^\top) \le d^2 - 1 = D$.
+
+(c) By convexity it suffices to prove the bound for a pure state $\rho_{12} = |\phi\rangle\langle\phi|$ with $|\phi\rangle = \sum_{i,j=0}^{d-1} c_{ij}|ij\rangle$. Applying Cauchy--Schwarz across the $d$ terms of $\langle\psi|\phi\rangle = \sum_{k=0}^{d-1}\sqrt{s_k}\,c_{kk}$ yields
+\[
+|\langle\psi|\phi\rangle|^2 = \left|\sum_{k=0}^{d-1} \sqrt{s_k}\, c_{kk}\right|^2
+\le d \sum_{k=0}^{d-1} s_k |c_{kk}|^2
+\le d \sum_{k=0}^{d-1} s_k \sum_{j=0}^{d-1} |c_{kj}|^2
+= d\,\Tr(S\rho_1).
+\]
+By symmetry of the two registers (noting $(S)_{kk} = s_k$ is diagonal and real, so $\Tr(S\rho_2^\top) = \sum_k s_k (\rho_2)_{kk}$), we also have $x_e \le d\,\Tr(S\rho_2^\top)$.
+\end{proof}
+
+\subsection{Self-Contained Qudit Edmonds--Blossom Law and Two-Point Matching Reduction}
+
+For completeness and to avoid any unrefereed external dependency, we include a self-contained proof of the all-$d$ Qudit Edmonds--Blossom Matching Law (established in~\cite[Theorem~3.1]{Eri26qudit}, strengthening the star-monogamy bound of~\cite{JKK+26}) together with its Edmonds-polytope corollary.
+
+\begin{theorem}[All-$d$ Qudit Edmonds--Blossom Matching Law~{\cite[Theorem~3.1]{Eri26qudit}}]\label{thm:eb-law}
+For every $d \ge 2$, every weighted graph $G = (V,E,w)$ with $w_e \ge 0$, and every assignment of per-edge unitaries $\{U_e \in U(d)\}_{e \in E}$,
+\begin{equation}\label{eq:eb-law}
+\lambda_{\max}\!\left(\sum_{e \in E} w_e P_{U_e}\right) \le \frac{W(G) + (d-1)\nu_w(G)}{d},
+\end{equation}
+where $W(G) := \sum_{e \in E} w_e$ and $\nu_w(G) := \max_{M \in \mathcal{M}(G)} \sum_{e \in M} w_e$ is the maximum weight of a matching in $G$.
+\end{theorem}
+\begin{proof}
+Set $T_e := d P_{U_e} = d |\Phi_{U_e}\rangle\langle\Phi_{U_e}|$, so $d H = \sum_{e \in E} w_e T_e$. Let $\mathcal{M}_{\mathrm{tot}}$ be the finite set of all matchings on the complete graph $K_V$ (including $\emptyset$). For each $M \in \mathcal{M}_{\mathrm{tot}}$, let $V(M) \subseteq V$ denote its matched vertices and $\mathcal{H}_{V\setminus V(M)} := (\C^d)^{\otimes(V\setminus V(M))}$ with its $\ell_2$ norm. Equip $B_M := \bigl(\bigotimes_{p \in M} (\C^d \otimes \C^d)_p\bigr) \otimes \mathcal{H}_{V\setminus V(M)}$ with the finite-dimensional projective norm $\|\cdot\|_{B_M}$ whose closed unit ball is the closed convex hull of the compact set of elementary maximally entangled matching tensors
+\[
+\mathcal{E}_M := \left\{\left(\bigotimes_{p \in M} |\Phi_{V_p}\rangle_p\right) \otimes \psi : V_p \in U(d)\ \forall p \in M,\ \psi \in \mathcal{H}_{V\setminus V(M)},\ \|\psi\|_2 = 1\right\}.
+\]
+(Note $\mathrm{span}(\mathcal{E}_M) = B_M$ because $\{|\Phi_V\rangle : V \in U(d)\}$ spans $\C^d \otimes \C^d$.) For any $\epsilon > 0$, define the finite-dimensional Banach space $B := \bigoplus_{M \in \mathcal{M}_{\mathrm{tot}}} B_M$ with weighted $\ell_1$ norm $\bigl\|\bigoplus_M x_M\bigr\|_\epsilon := \sum_M \epsilon^{|M|}\|x_M\|_{B_M}$, and let $\Pi : B \to (\C^d)^{\otimes V}$ send $\bigoplus_M x_M \mapsto \sum_M x_M$ (identifying each $B_M$ with $(\C^d)^{\otimes V}$ by reordering tensor factors). Since $B_\emptyset = (\C^d)^{\otimes V}$ maps identically, $\Pi$ is surjective.
+
+For each edge $e = (u, v) \in E$, define a linear lift $L_e : B \to B$ satisfying $\Pi \circ L_e = T_e \circ \Pi$ on every elementary tensor $x = (\bigotimes_{p \in M} |\Phi_{V_p}\rangle_p)\otimes \psi \in \mathcal{E}_M$:
+\begin{enumerate}
+\item[(i)] \emph{$e \in M$ (matched edge carrying $V_e \in U(d)$):} Since $\langle\Phi_{U_e}|\Phi_{V_e}\rangle = \frac{1}{d}\Tr(U_e^\dagger V_e)$, we have $T_e|\Phi_{V_e}\rangle_e = \Tr(U_e^\dagger V_e)|\Phi_{U_e}\rangle_e$, placed in the same summand $B_M$. Since $|\Tr(U_e^\dagger V_e)| \le d$, $\|L_e(x)\|_\epsilon \le d\|x\|_\epsilon$.
+\item[(ii)] \emph{$u, v \notin V(M)$ (both unmatched):} Let $M' := M \cup \{e\}$ ($|M'| = |M| + 1$) and $\phi := \langle\Phi_{U_e}|_{uv}\psi \in \mathcal{H}_{V\setminus V(M')}$, so $\|\phi\|_2 \le \|\psi\|_2 = 1$ and $T_e \psi = d |\Phi_{U_e}\rangle_e \otimes \phi$. Placing $L_e(x) \in B_{M'}$ incurs factor $\epsilon$, giving $\|L_e(x)\|_\epsilon \le d\epsilon \|x\|_\epsilon$.
+\item[(iii)] \emph{Exactly one endpoint in $V(M)$, say $f = (u, w) \in M$, $v \notin V(M)$:} Direct contraction on $(u,v,w)$ gives $T_e(|\Phi_{V_f}\rangle_{uw}\otimes |\alpha\rangle_v) = |\Phi_{U_e}\rangle_{uv} \otimes (V_f^\top U_e^* |\alpha\rangle)_w$ (the factor $d$ in $T_e$ cancels the $1/d$ normalization of $\langle\Phi_{U_e}|\Phi_{V_f}\rangle$). Because $V_f^\top U_e^* \in U(d)$ is unitary, setting $M' := (M \setminus \{f\}) \cup \{e\}$ preserves $|M'| = |M|$ and $\ell_2$-norm, giving $\|L_e(x)\|_\epsilon = \|x\|_\epsilon$.
+\item[(iv)] \emph{Both endpoints in distinct pairs $f_1 = (u,w_1), f_2 = (v,w_2) \in M$:} Direct contraction yields $T_e(|\Phi_{V_{f_1}}\rangle_{uw_1}\otimes |\Phi_{V_{f_2}}\rangle_{vw_2}) = |\Phi_{U_e}\rangle_{uv} \otimes |\Phi_W\rangle_{w_1 w_2}$ with $W := V_{f_1}^\top U_e^* V_{f_2} \in U(d)$. Setting $M' := (M \setminus \{f_1,f_2\}) \cup \{e, (w_1,w_2)\} \in \mathcal{M}_{\mathrm{tot}}$ preserves $|M'| = |M|$ and gives a single elementary tensor in $\mathcal{E}_{M'}$, so $\|L_e(x)\|_\epsilon = \|x\|_\epsilon$.
+\end{enumerate}
+Set $L_H := \sum_{e \in E} w_e L_e$. For every $x \in \mathcal{E}_M$, Case~(i) occurs exclusively on $e \in M \cap E$, which is a valid matching of $G$ satisfying $\sum_{e \in M \cap E} w_e \le \nu_w(G)$. By convexity of $\|\cdot\|_\epsilon$ on extreme points,
+\[
+\|L_H\|_{B\to B,\epsilon}
+\le \max_{M \in \mathcal{M}_{\mathrm{tot}}}\left(\sum_{e \in M \cap E} d w_e + \sum_{e \in E \setminus M} \max(1, d\epsilon) w_e\right)
+\le \max(1, d\epsilon)\, W(G) + (d-1)\nu_w(G).
+\]
+Since $\Pi \circ L_H = (dH) \circ \Pi$ and $\Pi$ is a finite-dimensional surjection, every eigenvalue $\lambda$ of $dH$ is an eigenvalue of $L_H$ (via adjoints $L_H^* \Pi^* y = \bar{\lambda}\Pi^* y$ with $\Pi^* y \neq 0$). Hence $d\lambda_{\max}(H) \le \|L_H\|_{B\to B,\epsilon}$ for all $\epsilon > 0$; letting $\epsilon \to 0^+$ and dividing by $d$ yields~\eqref{eq:eb-law}.
+\end{proof}
+
+\begin{corollary}[Edmonds Matching Polytope Membership]\label{cor:eb-poly}
+For every $n$-qudit state $\rho$, the excess vector $z_e(\rho) := \max\bigl(0, \frac{d\Tr(P_{U_e}\rho)-1}{d-1}\bigr)$ belongs to the Edmonds matching polytope $\mathcal{M}(G)$.
+\end{corollary}
+\begin{proof}
+For any $w \in \R_{\ge 0}^E$, let $S := \{e \in E : d\Tr(P_{U_e}\rho) > 1\}$ and apply Theorem~\ref{thm:eb-law} to $H_S = \sum_{e \in S} w_e P_{U_e}$:
+\[
+\sum_{e \in E} w_e z_e(\rho) = \frac{d\Tr(H_S \rho) - W(S)}{d-1} \le \frac{d\lambda_{\max}(H_S) - W(S)}{d-1} \le \nu_w(S) \le \nu_w(G).
+\]
+Since $z(\rho) \ge 0$ and $\langle w, z(\rho)\rangle \le \nu_w(G)$ for all $w \ge 0$, LP duality over the matching polytope gives $z(\rho) \in \mathcal{M}(G)$.
+\end{proof}
+
+\begin{lemma}[Two-Point Matching Reduction]\label{lem:two-point}
+Let $(x_e, z_e)_{e \in E}$ be a feasible SDP solution with $z \in \mathcal{M}(G)$ and $z_e \ge \max\bigl(0, \frac{d x_e - 1}{d-1}\bigr)$. Suppose a randomized rounding algorithm $\mathcal{R}_{\mathrm{rnd}}$ produces states satisfying an edgewise affine energy bound $\E[\Tr(P_{U_e}\rho_{\mathrm{rnd}})] \ge c_0 + c_1 x_e$ with $c_0 > 0$, $c_1 > 0$, $E_0 := c_0 + c_1/d = \frac{1}{d^2} + \frac{\Delta}{d}$ ($\Delta > 0$), and $E_1 := c_0 + c_1 < 1$. Let $\rho_{M^*}$ be the Bell-matching state placing $|\Phi_{U_e}\rangle\langle\Phi_{U_e}|$ on a maximum-weight matching $M^*$ and $I_d/d$ on unmatched vertices. Mixing $\rho_{M^*}$ with probability $p = 1 - \frac{1 - 1/d}{1 - E_1 + \Delta} \in (0,1)$ and $\mathcal{R}_{\mathrm{rnd}}$ with probability $1 - p$ achieves approximation ratio
+\begin{equation}\label{eq:two-point}
+\alpha = \frac{1}{d} + \frac{(1 - 1/d)\,\Delta}{1 - E_1 + \Delta}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $z \in \mathcal{M}(G)$, $w(M^*) \ge \sum_{e \in E} w_e z_e$. On each matched edge $e \in M^*$, $\rho_{M^*}$ achieves energy $1$; on each unmatched edge $e \notin M^*$, both endpoints have maximally mixed $1$-qudit marginals and are uncorrelated, so $\rho_{M^*}$ achieves energy $1/d^2$. Hence
+\[
+\Tr(H \rho_{M^*}) = \frac{1}{d^2} W(G) + \left(1 - \frac{1}{d^2}\right) w(M^*)
+\ge \sum_{e \in E} w_e\, E_{\mathrm{Bell}}(x_e),
+\]
+where $E_{\mathrm{Bell}}(x) := \frac{1}{d^2} + (1 - \frac{1}{d^2})\max\bigl(0, \frac{dx - 1}{d-1}\bigr)$. Observe that $E_{\mathrm{Bell}}(x) = \frac{1}{d^2}$ on $[0, 1/d]$, while on $[1/d, 1]$ it is the affine function $\frac{d+1}{d}x - \frac{1}{d}$ with $E_{\mathrm{Bell}}(1/d) = 1/d^2$ and $E_{\mathrm{Bell}}(1) = 1$. Now consider the mixture ratio $r(x) := \frac{p E_{\mathrm{Bell}}(x) + (1-p)(c_0 + c_1 x)}{x}$ on $(0, 1]$:
+\begin{itemize}
+\item On $(0, 1/d]$, the numerator is affine with strictly positive intercept $\frac{p}{d^2} + (1-p)c_0 > 0$, so $r(x)$ is strictly decreasing and minimized at $x = 1/d$.
+\item On $[1/d, 1]$, the numerator is affine ($A + Bx$), so $r(x) = A/x + B$ is monotone and minimized at an endpoint $\{1/d, 1\}$.
+\end{itemize}
+At $x = 1/d$, $r(1/d) = \frac{p}{d} + (1-p)\bigl(\frac{1}{d} + \Delta\bigr) = \frac{1}{d} + (1-p)\Delta$; at $x = 1$, $r(1) = p + (1-p)E_1$. Choosing $1 - p = \frac{1 - 1/d}{1 - E_1 + \Delta}$ equalizes both endpoints at~\eqref{eq:two-point}. (Formalized as an exact integer identity in \texttt{two\_point\_matching\_endpoints\_equal} in Lean~4.36.0.)
+\end{proof}
+
+\section{The Unified Mechanism: \texorpdfstring{$B_d$}{Bd}-Twirling, Isserlis--SWAP, and MGF Concentration}
+
+\subsection{Elementary \texorpdfstring{$B_d$}{Bd}-Twirling for Gauge-Flat Bell Hamiltonians}
+
+\begin{lemma}[Signed-Permutation $B_d$-Twirling]\label{lem:bd-twirl}
+Let $H = \sum_{e=(i,j)\in E} w_e |\Phi_{U_e}\rangle\langle\Phi_{U_e}|$ be gauge-flat with $U_e = e^{i\phi_e} V_i V_j^\top$ ($V_i \in U(d)$). Then $H$ admits an optimal ground/maximum-energy state $\bar{\rho}$ whose every single-qudit marginal is $\bar{\rho}_i = I_d/d$, and therefore the degree-$2$ SDP~\eqref{eq:sdp} retains exact relaxation value $\ge \lambda_{\max}(H)$ when constrained to $\Sigma^{(i)} = I_D$ for all $i \in V$.
+\end{lemma}
+\begin{proof}
+Since $|\Phi_{U_e}\rangle = (U_e \otimes I_d)|\Phi_d\rangle = e^{i\phi_e}(V_i V_j^\top \otimes I_d)|\Phi_d\rangle = e^{i\phi_e}(V_i \otimes V_j)|\Phi_d\rangle$, conjugating $H$ by the local unitary $V := \bigotimes_{i \in V} V_i$ gives $\widetilde{H} := V^\dagger H V = \sum_{e \in E} w_e |\Phi_d\rangle\langle\Phi_d|_e$, preserving product states, matching states, and $\lambda_{\max}$. Let $B_d \subset O(d)$ be the finite group of $2^d d!$ signed permutation matrices $O = P_\pi D_\varepsilon$ ($\pi \in S_d$, $\varepsilon \in \{\pm 1\}^d$). Since $O$ is real orthogonal, $(O \otimes O)|\Phi_d\rangle = (O O^\top \otimes I_d)|\Phi_d\rangle = |\Phi_d\rangle$, so $O^{\otimes n}$ commutes with $\widetilde{H}$. Let $\rho^*$ achieve $\Tr(\widetilde{H}\rho^*) = \lambda_{\max}(\widetilde{H})$, and define the twirled state $\bar{\rho} := |B_d|^{-1}\sum_{O \in B_d} O^{\otimes n}\rho^*(O^\top)^{\otimes n}$. Then $\Tr(\widetilde{H}\bar{\rho}) = \lambda_{\max}(\widetilde{H})$, and every single-qudit marginal is $\bar{\rho}_i = |B_d|^{-1}\sum_{O \in B_d} O \rho_i^* O^\top$. Averaging over sign flips $D_\varepsilon$ annihilates every off-diagonal entry ($2^{-d}\sum_\varepsilon \varepsilon_a \varepsilon_b = \delta_{ab}$), and averaging over permutations $P_\pi$ equalizes all diagonal entries, forcing $\bar{\rho}_i = \frac{\Tr(\rho_i^*)}{d} I_d = \frac{I_d}{d}$ and $\Sigma(\bar{\rho}_i) = I_D$.
+\end{proof}
+
+\subsection{Constant-Denominator Soft-Clipped Born-Squared Rounding}
+
+Given an SDP solution $(G, \{\rho_i\}, \{\rho_{ij}\})$, draw a single joint centered Gaussian vector $g = (g_1,\dots,g_n) \sim \mathcal{N}(0, G)$ with $g_i \in \R^D$, so $\E[g_i g_i^\top] = \Sigma^{(i)}$ and $\E[g_i g_j^\top] = M^{(ij)}$. For each vertex $i \in V$, define the normalized Gell-Mann Gaussian matrix and its traceless square:
+\[
+Z_i := \frac{1}{\sqrt{D}} \sum_{a=1}^D g_{i,a} F_a, \qquad
+r_i := \frac{\|g_i\|_2}{\sqrt{D}}, \qquad
+Y_i := Z_i^2 - \frac{\Tr(Z_i^2)}{d} I_d = Z_i^2 - r_i^2 I_d,
+\]
+where $\Tr(Z_i^2) = \frac{1}{D}\sum_{a,b} g_{i,a} g_{i,b} \Tr(F_a F_b) = d r_i^2$ identically. Fix parameters $\alpha > 0$ and $R > 1$, define the soft radial contraction factor $\psi_R(r) := \min(1, R/r) \in (0, 1]$, and set $\tilde{g}_i := \psi_R(r_i) g_i$, $\tilde{r}_i := \psi_R(r_i) r_i = \min(r_i, R)$, $\tilde{Z}_i := \psi_R(r_i) Z_i$, and $\tilde{Y}_i := \psi_R(r_i)^2 Y_i$.
+
+\begin{definition}[Constant-Denominator Soft-Clipped Born-Squared State]\label{def:sq-state}
+For each vertex $i \in V$, output the local $d \times d$ density matrix
+\begin{equation}\label{eq:sq-state}
+\rho_i^{\mathrm{sq}}(\alpha, R)
+:= \frac{(I_d + \alpha \tilde{Z}_i)^2 + \alpha^2(R^2 - \tilde{r}_i^2) I_d}{d(1 + \alpha^2 R^2)}
+= \frac{1}{d}\Bigl(I_d + \beta_1 \tilde{Z}_i + \beta_2 \tilde{Y}_i\Bigr),
+\end{equation}
+where $\beta_1 := \frac{2\alpha}{1 + \alpha^2 R^2}$ and $\beta_2 := \frac{\alpha^2}{1 + \alpha^2 R^2}$.
+\end{definition}
+
+Because $(I_d + \alpha \tilde{Z}_i)^2 \succeq 0$, $R^2 - \tilde{r}_i^2 \ge 0$, and $\Tr((I_d + \alpha \tilde{Z}_i)^2) = d(1 + \alpha^2 \tilde{r}_i^2)$, the matrix $\rho_i^{\mathrm{sq}}(\alpha, R)$ is \emph{deterministically} positive semidefinite with unit trace on every realization $g \in \R^{nD}$, while its expansion coefficients $\beta_1, \beta_2$ are deterministic constants.
+
+\subsection{Exact First- and Second-Order Gell-Mann Gaussian Moments and the Isserlis--SWAP Identity}
+
+\begin{lemma}[Exact Anisotropic Mean of $Y_i$ and Isotropic GUE Fourth Moment]\label{lem:ey-gue}
+Let $g_i \sim \mathcal{N}(0, \Sigma^{(i)})$ where $\Sigma^{(i)} = \Sigma(\rho_i)$ for a density matrix $\rho_i \succeq 0$ ($\Tr\rho_i = 1$). Then:
+\begin{enumerate}
+\item[(a)] For every density matrix $\rho_i$ (and every $d \ge 2$),
+\begin{equation}\label{eq:ey-aniso}
+\E[Y_i] = \kappa_d \left(\rho_i - \frac{I_d}{d}\right), \qquad \kappa_d := \frac{d(d^2 - 4)}{2 D}.
+\end{equation}
+In particular, when $\rho_i = I_d/d$ ($\Sigma^{(i)} = I_D$), $\E[Y_i] = 0$ identically.
+\item[(b)] When $\Sigma^{(i)} = I_D$ (traceless GUE),
+\begin{equation}\label{eq:gue-4th}
+\E\!\left[\frac{\Tr(Z_i^4)}{d}\right] = 2 - \frac{1}{D}, \qquad
+\E\!\left[\frac{\Tr(Y_i^2)}{d}\right] = \frac{d^2 - 4}{d^2 - 1}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Since $\E[r_i^2] = \frac{1}{D}\Tr(\Sigma^{(i)}) = 1$, we have $\E[Y_i] = \E[Z_i^2] - I_d = \frac{1}{D}\sum_{a,b} \Sigma^{(i)}_{ab} F_a F_b - I_d$. By the completeness tensor~\eqref{eq:completeness}, for every $X \in M_d(\C)$ we have $\sum_{a=1}^D \Tr(X F_a)\, F_a = d X - \Tr(X) I_d$. Evaluating the two orderings in $\Sigma^{(i)}_{ab} = \frac{1}{2}\Tr(\rho_i F_a F_b) + \frac{1}{2}\Tr(\rho_i F_b F_a)$ via~\eqref{eq:casimir-adjoint}:
+\begin{align*}
+\sum_{a,b=1}^D \Tr(\rho_i F_a F_b)\, F_a F_b
+&= \sum_{b=1}^D \bigl(d F_b \rho_i - \Tr(F_b \rho_i) I_d\bigr) F_b \\
+&= d\sum_{b=1}^D F_b \rho_i F_b - \sum_{b=1}^D \Tr(\rho_i F_b) F_b
+= (d^2 + 1) I_d - 2 d \rho_i, \\
+\sum_{a,b=1}^D \Tr(\rho_i F_b F_a)\, F_a F_b
+&= \sum_{b=1}^D \bigl(d \rho_i F_b - \Tr(\rho_i F_b) I_d\bigr) F_b \\
+&= d\rho_i \sum_{b=1}^D F_b^2 - \sum_{b=1}^D \Tr(\rho_i F_b) F_b
+= d(d^2 - 2)\rho_i + I_d.
+\end{align*}
+Averaging the two identities yields
+\[
+\sum_{a,b=1}^D \Sigma^{(i)}_{ab} F_a F_b
+= \frac{d^2 + 2}{2} I_d + \frac{d(d^2 - 4)}{2}\rho_i
+= D I_d + \frac{d(d^2 - 4)}{2}\left(\rho_i - \frac{I_d}{d}\right).
+\]
+Dividing by $D$ and subtracting $I_d$ establishes~\eqref{eq:ey-aniso}.
+
+(b) When $\Sigma^{(i)} = I_D$, Isserlis' theorem applied to $Z_i = D^{-1/2}\sum_a g_{i,a} F_a$ gives
+\[
+\E[\Tr(Z_i^4)] = \frac{1}{D^2}\sum_{a,b=1}^D \Bigl(\Tr(F_a^2 F_b^2) + \Tr(F_a F_b F_a F_b) + \Tr(F_a F_b^2 F_a)\Bigr).
+\]
+By~\eqref{eq:casimir-adjoint}, $\sum_{a,b} \Tr(F_a^2 F_b^2) = \sum_{a,b} \Tr(F_a F_b^2 F_a) = \Tr((D I_d)^2) = d D^2$, while $\sum_{a,b} \Tr(F_a F_b F_a F_b) = \sum_b \Tr((-F_b) F_b) = -d D$. Thus $\E[\Tr(Z_i^4)/d] = (2 d D^2 - d D)/(d D^2) = 2 - 1/D$. Since $\Tr(Y_i^2) = \Tr(Z_i^4) - \frac{1}{d}(\Tr(Z_i^2))^2 = \Tr(Z_i^4) - d r_i^4$ and $D r_i^2 \sim \chi^2_D$ satisfies $\E[r_i^4] = 1 + 2/D$, we obtain $\E[\Tr(Y_i^2)/d] = (2 - 1/D) - (1 + 2/D) = (d^2 - 4)/D$.
+\end{proof}
+
+We now prove our centerpiece algebraic identity.
+
+\begin{theorem}[Generalized Weighted Isserlis--SWAP Identity and Quadratic Floors]\label{thm:isserlis-swap}
+Let $(g_1, g_2)$ be jointly centered Gaussian with $\E[g_1 g_1^\top] = \Sigma^{(1)}$, $\E[g_2 g_2^\top] = \Sigma^{(2)}$, and $\E[g_1 g_2^\top] = M \in \R^{D \times D}$. For any diagonal positive semidefinite matrix $S = \mathrm{diag}(s_0,\dots,s_{d-1}) \succeq 0$ with $\Tr(S) = 1$, define $C_a := \sum_{c=1}^D M_{ac}\, (F_c)^{\!\top}$ and the Hermitian correlation operator $K := \sum_{a=1}^D F_a \otimes C_a = \sum_{a,b=1}^D M_{ab}\, F_a \otimes (F_b)^{\!\top}$. Then the unclipped quadratic expectation splits into its disconnected mean plus connected residue:
+\begin{equation}\label{eq:quad-split}
+\E\bigl[\Tr(S^{1/2} Y_1 S^{1/2} Y_2^\top)\bigr] = \Tr\bigl(S^{1/2} \E[Y_1] S^{1/2} \E[Y_2]^\top\bigr) + q_{\mathrm{conn}}(S, M),
+\end{equation}
+where the connected residue satisfies the exact Isserlis--SWAP identity
+\begin{multline}\label{eq:isserlis-swap}
+q_{\mathrm{conn}}(S, M)
+= \frac{1}{D^2}\biggl[
+\Tr\bigl((S^{1/2}\otimes S^{1/2})\, K^2\, \SWAP\bigr)
++ \Bigl\|\sum_{a=1}^D F_a S^{1/2} C_a\Bigr\|_F^2 \\
+- 2\sum_{a=1}^D \Tr(S C_a^2)
+- 2\sum_{a,b=1}^D (M M^\top)_{ab}\Tr(S F_a F_b)
++ 2\Tr(M M^\top)
+\biggr].
+\end{multline}
+Consequently:
+\begin{enumerate}
+\item[(a)] \emph{Isotropic Bell floor ($S = I_d/d$, $\|M\|_{\op} \le 1$):}
+\begin{equation}\label{eq:iso-floor}
+q_{\mathrm{conn}}(I_d/d, M) = \frac{\Tr(K^2\,\SWAP) + \|\sum_a F_a C_a\|_F^2 - 2 d \Tr(M M^\top)}{d D^2}
+\ge -\frac{d + 2}{d^2 - 1}.
+\end{equation}
+\item[(b)] \emph{General weighted $2$-qudit floor (arbitrary $S \succeq 0$ with $\Tr S = 1$, any $M$ from a $2$-qudit state $\rho_{12} \succeq 0$):}
+\begin{equation}\label{eq:weighted-floor}
+q_{\mathrm{conn}}(S, M) \ge -\frac{d^2 + 4 d}{d^2 - 1}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Write $S_{ab} := \frac{1}{2}(F_a F_b + F_b F_a) - \delta_{ab} I_d$, so that $Y_1 = \frac{1}{D}\sum_{a,b} g_{1,a} g_{1,b} S_{ab}$ and $Y_2^\top = \frac{1}{D}\sum_{c,e} g_{2,c} g_{2,e} S_{ce}^\top$. By Isserlis' theorem,
+\[
+\E[g_{1,a} g_{1,b} g_{2,c} g_{2,e}] = \Sigma^{(1)}_{ab}\Sigma^{(2)}_{ce} + M_{ac} M_{be} + M_{ae} M_{bc}.
+\]
+The first term produces the disconnected mean $\Tr(S^{1/2}\E[Y_1] S^{1/2}\E[Y_2]^\top)$. By symmetry of $S_{ab}$ in $(a,b)$ and $S_{ce}^\top$ in $(c,e)$, the two cross pairings are equal, giving
+\[
+q_{\mathrm{conn}}(S, M) = \frac{2}{D^2}\sum_{a,b=1}^D \Tr\bigl(S^{1/2} S_{ab} S^{1/2} \widetilde{C}_{ab}\bigr),
+\]
+where $\widetilde{C}_{ab} := \sum_{c,e} M_{ac} M_{be} S_{ce}^\top = \frac{1}{2}(C_a C_b + C_b C_a) - (M M^\top)_{ab} I_d$. Expanding the product of $S_{ab}$ and $\widetilde{C}_{ab}$ (using cyclicity of trace and symmetry under $a \leftrightarrow b$) produces five terms:
+\begin{align*}
+2\sum_{a,b} \Tr(S^{1/2} S_{ab} S^{1/2} \widetilde{C}_{ab})
+&= \underbrace{\sum_{a,b} \Tr(S^{1/2} F_a F_b S^{1/2} C_a C_b)}_{T_2(S)}
++ \underbrace{\sum_{a,b} \Tr(S^{1/2} F_a F_b S^{1/2} C_b C_a)}_{T_3(S)} \\
+&\quad - 2\sum_a \Tr(S C_a^2)
+- 2\sum_{a,b} (M M^\top)_{ab} \Tr(S F_a F_b)
++ 2\Tr(M M^\top)\Tr(S).
+\end{align*}
+Let us rewrite $T_3(S)$ and $T_2(S)$. Since $F_a, S^{1/2}, C_a$ are Hermitian, $(F_a S^{1/2} C_a)^\dagger = C_a S^{1/2} F_a$, so
+\[
+T_3(S) = \sum_{a,b} \Tr\bigl((C_a S^{1/2} F_a)(F_b S^{1/2} C_b)\bigr)
+= \Tr\bigl(U^\dagger U\bigr) = \|U\|_F^2 \ge 0, \qquad U := \sum_{a=1}^D F_a S^{1/2} C_a.
+\]
+For $T_2(S)$, write out matrix entries using $K_{(i,k),(j,l)} = \sum_a (F_a)_{ij}(C_a)_{kl}$ and diagonal $S^{1/2}$:
+\begin{align*}
+T_2(S) &= \sum_{i,j,k,l=0}^{d-1} \sqrt{s_i}\sqrt{s_k} \left(\sum_a (F_a)_{ij}(C_a)_{kl}\right)\left(\sum_b (F_b)_{jk}(C_b)_{li}\right) \\
+&= \sum_{i,j,k,l=0}^{d-1} \sqrt{s_i s_k}\, K_{(i,k),(j,l)} K_{(j,l),(k,i)}
+= \Tr\bigl((S^{1/2}\otimes S^{1/2}) K^2 \,\SWAP\bigr).
+\end{align*}
+This establishes~\eqref{eq:isserlis-swap}.
+
+Now observe that $K = K^\dagger$, $S^{1/4}\otimes S^{1/4}$ commutes with $\SWAP$, and $A := (S^{1/4}\otimes S^{1/4}) K$ satisfies $A A^\dagger \succeq 0$. Since $\SWAP$ is Hermitian with eigenvalues $\pm 1$,
+\begin{equation}\label{eq:t2-lb}
+T_2(S) = \Tr(A A^\dagger \SWAP) \ge -\Tr(A A^\dagger) = -\Tr\bigl((S^{1/2}\otimes S^{1/2}) K^2\bigr).
+\end{equation}
+For (a), substitute $S = I_d/d$: then $S^{1/2}\otimes S^{1/2} = \frac{1}{d} I_{d^2}$, $\Tr(S C_a^2) = \frac{1}{d}\Tr(C_a^2) = (MM^\top)_{aa}$, and $\sum_{a,b} (MM^\top)_{ab} \Tr(\frac{1}{d} F_a F_b) = \Tr(MM^\top)$, so the three subtraction terms collapse to $-2\Tr(MM^\top) = -2 d\Tr(MM^\top)/d$, giving the equality in~\eqref{eq:iso-floor}. Moreover, $\Tr(K^2) = \sum_{a,b} \Tr(F_a F_b)\Tr(C_a C_b) = d^2 \Tr(M M^\top)$, and $\|M\|_{\op} \le 1$ implies $\Tr(M M^\top) \le D$. Dropping $T_3 \ge 0$ and applying~\eqref{eq:t2-lb} yields
+\[
+q_{\mathrm{conn}}(I_d/d, M) \ge \frac{-d^2 \Tr(M M^\top) - 2 d \Tr(M M^\top)}{d D^2} = -\frac{(d+2)\Tr(M M^\top)}{D^2} \ge -\frac{d+2}{D}.
+\]
+For (b), $0 \preceq S \preceq I_d$ implies $S^{1/2}\otimes S^{1/2} \preceq I_{d^2}$, hence $T_2(S) \ge -\Tr(K^2) = -d^2 \Tr(M M^\top)$. Next, $\sum_a \Tr(S C_a^2) \le \sum_a \Tr(C_a^2) = d \Tr(M M^\top)$. For the fourth term, since $S \succeq 0$ and $\Tr S = 1$, $S$ is itself a valid density matrix, so by Lemma~\ref{lem:three-bounds}(a) the symmetric matrix $H^{(S)}_{ab} := \frac{1}{2}\Tr(S(F_a F_b + F_b F_a))$ satisfies $0 \preceq H^{(S)} \preceq d I_D$; because $M M^\top \succeq 0$, we obtain $\sum_{a,b} (MM^\top)_{ab}\Tr(S F_a F_b) = \Tr(M M^\top H^{(S)}) \le d\Tr(M M^\top)$. Finally, dropping $T_3(S) \ge 0$ and $+2\Tr(M M^\top) \ge 0$, and applying Lemma~\ref{lem:three-bounds}(b) ($\Tr(M M^\top) \le D$), we conclude
+\[
+q_{\mathrm{conn}}(S, M) \ge \frac{-(d^2 + 2d + 2d)\Tr(M M^\top)}{D^2} \ge -\frac{d^2 + 4d}{D}.\qedhere
+\]
+\end{proof}
+
+\subsection{Elementary MGF Soft-Tail Concentration Lemma}
+
+To make every finite-$d$ and all-$d$ tail estimate 100\% self-contained and exact-$\Q$ verifiable without black-box special functions, we prove a $4$-line weighted-$\chi^2$ soft-tail lemma directly from the Gaussian moment generating function.
+
+\begin{lemma}[Elementary Weighted-$\chi^2$ MGF Soft-Tail Lemma]\label{lem:mgf-tail}
+Let $g \sim \mathcal{N}(0, \Sigma)$ in $\R^D$ with $\Sigma \succeq 0$, $\Tr(\Sigma) = D$, and $\|\Sigma\|_{\op} \le L$. Set $r^2 := \|g\|_2^2 / D$. Then for every threshold $R^2 = 1 + u$ ($u > 0$) and every $\theta \in \bigl(0, \frac{1}{2L}\bigr)$, writing $\Lambda(\theta) := D\bigl(\theta u - \frac{\theta^2 L}{1 - 2\theta L}\bigr)$, we have:
+\begin{equation}\label{eq:mgf-tails}
+\E\bigl[(r^2 - R^2)_+\bigr] \le \frac{e^{-\Lambda(\theta)}}{e\, D \theta}, \qquad
+\E\bigl[(r^2 - R^2)_+^2\bigr] \le \frac{4\, e^{-\Lambda(\theta)}}{e^2\, D^2 \theta^2}, \qquad
+\E\bigl[(r - R)_+^2\bigr] \le \frac{\E[(r^2 - R^2)_+^2]}{4 R^2}.
+\end{equation}
+In particular, choosing $\theta = \frac{\sqrt{1 + 2u} - 1}{2 L \sqrt{1 + 2u}}$ achieves the exact Laurent--Massart exponent $\Lambda(\theta) = \frac{D}{4 L}\bigl(\sqrt{1 + 2u} - 1\bigr)^2$.
+\end{lemma}
+\begin{proof}
+Diagonalizing $\Sigma$ gives $X := D r^2 = \sum_{a=1}^D \lambda_a z_a^2$ with i.i.d.\ $z_a \sim \mathcal{N}(0,1)$, $\sum_a \lambda_a = D$, and $0 \le \lambda_a \le L$. For every $x \in [0, 1)$, the convergent series $-\ln(1-x) = \sum_{k=1}^\infty x^k/k \le x + \frac{x^2}{2}\sum_{j=0}^\infty x^j = x + \frac{x^2}{2(1-x)}$ gives $-\frac{1}{2}\ln(1-x) \le \frac{x}{2} + \frac{x^2}{4(1-x)}$. Applying this to $x = 2\theta\lambda_a \in [0, 2\theta L] \subset [0, 1)$ and summing over $a$ yields
+\[
+\ln \E\bigl[e^{\theta(X - D)}\bigr]
+= \sum_{a=1}^D \left(-\frac{1}{2}\ln(1 - 2\theta\lambda_a) - \theta\lambda_a\right)
+\le \sum_{a=1}^D \frac{\theta^2 \lambda_a^2}{1 - 2\theta\lambda_a}
+\le \frac{\theta^2 L \sum_a \lambda_a}{1 - 2\theta L}
+= \frac{\theta^2 L D}{1 - 2\theta L},
+\]
+so $\E\bigl[e^{\theta(X - D R^2)}\bigr] \le e^{-\Lambda(\theta)}$. Next, for every $y \in \R$ and $\theta > 0$, the elementary scalar maxima $\max_{v \ge 0} v e^{-v} = e^{-1}$ and $\max_{v \ge 0} v^2 e^{-v} = 4 e^{-2}$ give the pointwise bounds $y_+ \le \frac{1}{e\theta} e^{\theta y}$ and $y_+^2 \le \frac{4}{e^2\theta^2} e^{\theta y}$. Setting $y = X - D R^2 = D(r^2 - R^2)$ and taking expectations proves the first two inequalities in~\eqref{eq:mgf-tails}. The third follows pointwise from $(r - R)_+ = (r^2 - R^2)_+ / (r + R) \le (r^2 - R^2)_+ / (2R)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:qmdc}: Qudit EPR and Gauge-Flat Bell Hamiltonians}
+
+By Lemma~\ref{lem:bd-twirl}, after the $O(|E|d^3)$ local unitary gauge transformation $V = \bigotimes_i V_i$ we may assume $U_e = I_d$ on every edge and solve $\mathrm{SDP}_{\mathrm{Gram}}$~\eqref{eq:sdp-gram} ($\Sigma^{(i)} = I_D$ and $z_e = \max(0, \frac{d x_e - 1}{d-1}) \in \mathcal{M}(G)$). Notice that $G_{ii} = I_D$ implies $\|M^{(ij)}\|_{\op} \le 1$ on every edge $e = (i,j)$ (from the $2\times 2$ block PSD condition $\begin{pmatrix}I_D & M \\ M^\top & I_D\end{pmatrix} \succeq 0$).
+
+\subsection{Polar Soft-Tail Decoupling and Edgewise Energy Lower Bound}
+
+Fix $\alpha > 0$ and $R > 1$, and sample $\rho_i^{\mathrm{sq}}(\alpha, R) = \frac{1}{d}(I_d + \beta_1 \tilde{Z}_i + \beta_2 \tilde{Y}_i)$. By~\eqref{eq:bell-trace} and sign symmetry $g \mapsto -g$ (which eliminates linear--quadratic cross expectations), the expected energy on edge $e = (1, 2)$ is
+\begin{equation}\label{eq:qmdc-edge}
+\E\bigl[\Tr\bigl(P_{I_d}(\rho_1^{\mathrm{sq}} \otimes \rho_2^{\mathrm{sq}})\bigr)\bigr]
+= \frac{1}{d^2}\left(1 + \beta_1^2\,\frac{1}{d}\E[\Tr(\tilde{Z}_1 \tilde{Z}_2^\top)] + \beta_2^2\,\frac{1}{d}\E[\Tr(\tilde{Y}_1 \tilde{Y}_2^\top)]\right).
+\end{equation}
+For the unclipped Gaussian matrices, $\frac{1}{d}\E[\Tr(Z_1 Z_2^\top)] = \frac{1}{D}\Tr(M O_{I_d}^\top) = \frac{d^2 x_e - 1}{D}$, while Lemma~\ref{lem:ey-gue}(a) ($\E[Y_i]=0$) and Theorem~\ref{thm:isserlis-swap}(a) yield $\frac{1}{d}\E[\Tr(Y_1 Y_2^\top)] \ge -\frac{d+2}{D}$.
+
+To bound the soft-clipping errors cleanly without introducing any dimension factor $d$, we exploit the exact polar independence of an isotropic Gaussian $g_i \sim \mathcal{N}(0, I_D)$: the radius $r_i = \|g_i\|_2/\sqrt{D}$ is independent of the unit direction $u_i = g_i/\|g_i\|_2 \in S^{D-1}$, and $Z_i = r_i \hat{Z}_i$, $Y_i = r_i^2 \hat{Y}_i$ where $\hat{Z}_i, \hat{Y}_i$ depend only on $u_i$.
+
+\begin{lemma}[Polar Soft-Clipping Tail Bound]\label{lem:polar-tail}
+Let $(g_1, g_2)$ be jointly centered Gaussian with $\Sigma^{(1)} = \Sigma^{(2)} = I_D$, and set $\tau_2(D, R^2) := \E[(r_1^2 - R^2)_+^2]$. Then:
+\[
+\left|\frac{1}{d}\E[\Tr(Z_1 Z_2^\top - \tilde{Z}_1 \tilde{Z}_2^\top)]\right|
+\le \frac{\sqrt{\tau_2(D, R^2)}}{R}, \qquad
+\left|\frac{1}{d}\E[\Tr(Y_1 Y_2^\top - \tilde{Y}_1 \tilde{Y}_2^\top)]\right|
+\le \frac{2\sqrt{\tau_2(D, R^2)}}{\sqrt{1 + 2/D}}\cdot \frac{d^2 - 4}{d^2 - 1}.
+\]
+\end{lemma}
+\begin{proof}
+Write $\psi_i := \psi_R(r_i) \in (0, 1]$, so $0 \le 1 - \psi_1 \psi_2 \le (1-\psi_1) + (1-\psi_2)$ and $0 \le 1 - \psi_1^2 \psi_2^2 \le (1-\psi_1^2) + (1-\psi_2^2)$. For the linear term, $|\Tr(Z_1 Z_2^\top)| \le \|Z_1\|_F \|Z_2\|_F = d r_1 r_2$, so Cauchy--Schwarz and $(1-\psi_1) r_1 = (r_1 - R)_+$ give
+\[
+\left|\frac{1}{d}\E[(1 - \psi_1 \psi_2)\Tr(Z_1 Z_2^\top)]\right|
+\le 2\,\E[(r_1 - R)_+ r_2]
+\le 2\sqrt{\E[(r_1 - R)_+^2]}\sqrt{\E[r_2^2]}
+\le \frac{\sqrt{\tau_2(D, R^2)}}{R},
+\]
+using $\E[r_2^2] = 1$ and Lemma~\ref{lem:mgf-tail}. For the quadratic term, $|\Tr(Y_1 Y_2^\top)| \le \|Y_1\|_F \|Y_2\|_F = d\sqrt{\Tr(Y_1^2)/d}\sqrt{\Tr(Y_2^2)/d}$. Applying Cauchy--Schwarz and polar independence ($r_1 \perp \hat{Y}_1$, with $(1-\psi_1^2) r_1^2 = (r_1^2 - R^2)_+$ and $\E[r_2^4] = 1 + 2/D$):
+\begin{align*}
+\left|\frac{1}{d}\E[(1-\psi_1^2\psi_2^2)\Tr(Y_1 Y_2^\top)]\right|
+&\le 2\sqrt{\E\bigl[(1-\psi_1^2)^2 \tfrac{\Tr(Y_1^2)}{d}\bigr]} \sqrt{\E\bigl[\tfrac{\Tr(Y_2^2)}{d}\bigr]} \\
+&= 2\sqrt{\E[(r_1^2 - R^2)_+^2]\,\E\bigl[\tfrac{\Tr(\hat{Y}_1^2)}{d}\bigr]} \sqrt{\E[r_2^4]\,\E\bigl[\tfrac{\Tr(\hat{Y}_2^2)}{d}\bigr]} \\
+&= 2\sqrt{\frac{\tau_2(D, R^2)}{1 + 2/D}}\,\E\bigl[\tfrac{\Tr(Y_1^2)}{d}\bigr].
+\end{align*}
+Substituting $\E[\Tr(Y_1^2)/d] = (d^2 - 4)/(d^2 - 1)$ from Lemma~\ref{lem:ey-gue}(b) completes the proof.
+\end{proof}
+
+Combining~\eqref{eq:qmdc-edge}, Theorem~\ref{thm:isserlis-swap}(a), and Lemma~\ref{lem:polar-tail}, every edge $e \in E$ satisfies the affine lower bound $\E[\Tr(P_{I_d}(\rho_1^{\mathrm{sq}}\otimes \rho_2^{\mathrm{sq}}))] \ge c_0 + c_1 x_e$ with
+\begin{equation}\label{eq:qmdc-affine}
+c_0 = \frac{1}{d^2}\left(1 - \frac{\beta_1^2}{D} - \beta_2^2 \cdot \frac{d+2}{D} - T_{\mathrm{iso}}\right), \qquad
+c_1 = \frac{\beta_1^2}{D}, \qquad
+T_{\mathrm{iso}} := \beta_1^2\frac{\sqrt{\tau_2}}{R} + 2\beta_2^2\frac{\sqrt{\tau_2}}{\sqrt{1+2/D}}\frac{d^2-4}{D}.
+\end{equation}
+At $x_e = 1/d$, the excess above $1/d^2$ is $\Delta = d(c_0 + c_1/d) - 1/d = \frac{1}{d}\bigl(\frac{\beta_1^2}{d+1} - \beta_2^2 \cdot \frac{d+2}{D} - T_{\mathrm{iso}}\bigr)$, and at $x_e = 1$, $E_1 = \frac{1}{d^2}(1 + \beta_1^2 - \beta_2^2 \cdot \frac{d+2}{D} - T_{\mathrm{iso}})$. Applying Lemma~\ref{lem:two-point} (noting $c_0 > 0$ is verified explicitly for every schedule and finite $d$) yields~\eqref{eq:two-point}.
+
+\subsection{Universal All-\texorpdfstring{$d$}{d} Schedules, Exact \texorpdfstring{$\chi^2_D$}{chi2-D} Odd-\texorpdfstring{$d$}{d} Refinements, and Limit \texorpdfstring{$4/5$}{4/5}}
+
+\paragraph{Proof of universal all-$d$ bounds.}
+Observe first that whenever $\beta_1^2 < 1$ (which holds for all $\alpha > 0, R > 1$), $\Delta \le \frac{\beta_1^2}{d(d+1)} < \frac{1}{d^2} \le E_1$ (assuming $E_1 \ge 1/d^2$), so $1 - E_1 + \Delta < 1$ and Lemma~\ref{lem:two-point} implies the simplified bound
+\begin{equation}\label{eq:qmdc-simple-lb}
+d^2\Bigl(\alpha_{\mathrm{EPR}}(d) - \frac{1}{d}\Bigr)
+> \frac{d-1}{d+1}\left(\beta_1^2 - \beta_2^2 \cdot \frac{d+2}{d-1} - (d+1)T_{\mathrm{iso}}\right).
+\end{equation}
+To certify~\eqref{eq:qmdc-simple-lb} simultaneously for all $d \ge d_0$ in pure rational arithmetic (and standalone \texttt{Init}-only Lean~4.36.0), we bound $e^{-\Lambda(\theta)} \le \frac{6!}{\Lambda(\theta)^6} = \frac{720}{\Lambda(\theta)^6}$ (valid for all $\Lambda > 0$ from $e^x > x^6/6!$) and $e > \frac{27}{10}$ inside Lemma~\ref{lem:mgf-tail} ($L=1$):
+\begin{itemize}
+\item \textbf{Schedule A ($d \ge 7$):} Fix $R^2 = 2$, $\theta = 1/5$, $\alpha = 3/5$. Then $\Lambda(\theta) = \frac{2}{15}D$, $\beta_1 = 30/43$, $\beta_2 = 9/43$, and $\sqrt{\tau_2} \le \sqrt{K_A}/D^4$ with $K_A = \frac{4\cdot 720 \cdot 100 \cdot 25 \cdot 15^6}{729 \cdot 64} \le 41927^2$. For all $d \ge 7$, $\frac{d+2}{d-1} \le \frac{3}{2}$, $\frac{d-1}{d+1} \ge \frac{6}{8}$, and $\frac{d+1}{D^4}$ is strictly decreasing, giving $d^2(\alpha_{\mathrm{EPR}}(d) - 1/d) > 0.28856 > 1/4 > 1/8$ for every $d \ge 7$ (verified in Lean~4.36.0: \texttt{thm1\_schedA\_universal\_margin\_gt\_quarter}).
+\item \textbf{Schedule B ($d \ge 17$):} Fix $R^2 = 4/3$, $\theta = 1/8$, $\alpha = 7/10$. Then $\Lambda(\theta) = \frac{1}{48}D$, $\beta_1 = 105/124$, $\beta_2 = 147/496$, and $\sqrt{\tau_2} \le \sqrt{K_B}/D^4$ with $K_B = \frac{4\cdot 720 \cdot 100 \cdot 64 \cdot 48^6}{729} \le 17585155^2$. Monotonicity for $d \ge 17$ ($D \ge 288$) yields $d^2(\alpha_{\mathrm{EPR}}(d) - 1/d) > 0.50813 > 1/2$ for every $d \ge 17$ (Lean~4.36.0: \texttt{thm1\_schedB\_universal\_margin\_gt\_half}).
+\end{itemize}
+Combined with our exact-$\Q$ finite-$d$ certificates for $d \in \{3,4,5,6\}$ and $d=16$ (Table~\ref{tab:thm1}, where $e^{-\Lambda}$ is upper-bounded in $\Q$ by $1/\sum_{j=0}^{45} \Lambda^j/j!$), this proves Part~1 of Theorem~\ref{thm:qmdc}.
+
+\paragraph{Exact $\chi^2_D$ finite-polynomial refinement at odd $d$.}
+When $d \ge 3$ is odd, $D = d^2 - 1$ is even ($k = D/2 \in \N$), so the $\chi^2_D$ survival probability $Q(m, x) = e^{-x}\sum_{j=0}^{m-1} x^j/j!$ ($x = D R^2/2$) is a finite rational polynomial times $e^{-x}$, yielding the exact identity
+\[
+\tau_2(D, R^2) = e^{-x}\left(\frac{D+2}{D}\sum_{j=0}^{k+1}\frac{x^j}{j!} - 2 R^2 \sum_{j=0}^{k}\frac{x^j}{j!} + R^4 \sum_{j=0}^{k-1}\frac{x^j}{j!}\right).
+\]
+Certifying this exact formula in $\Q$ sharpens the low-dimensional benchmarks to $\alpha_{\mathrm{EPR}}(3) > 0.350509$ ($C_3 > 0.1545$), $\alpha_{\mathrm{EPR}}(5) > 0.210932$ ($C_5 > 0.2733$), and $\alpha_{\mathrm{EPR}}(7) > 0.150129$ ($C_7 > 0.3563$).
+
+\paragraph{Proof of asymptotic law $\frac{1}{d} + \frac{4}{5 d^2} - O(\sqrt{\ln d}/d^3)$.}
+Choose $u := R^2 - 1 = 6\,\frac{\sqrt{\ln d}}{d} = \sqrt{\frac{36 \ln d}{d^2}}$, so $u^2 = \frac{36 \ln d}{d^2}$, and set $\theta = \frac{\sqrt{1+2u}-1}{2\sqrt{1+2u}}$ in Lemma~\ref{lem:mgf-tail} ($L=1$). Using the elementary bound $\sqrt{1+2u}-1 = \frac{2u}{\sqrt{1+2u}+1} \ge \frac{u}{\sqrt{1+2u}}$, we obtain
+\[
+\Lambda(\theta) = \frac{D}{4}\bigl(\sqrt{1+2u} - 1\bigr)^2 \ge \frac{(d^2 - 1) u^2}{4(1 + 2u)} = \frac{9(1 - d^{-2})}{1 + 2u}\ln d \ge 8 \ln d
+\]
+for all sufficiently large $d$. Moreover, $D\theta = \Omega(D u) = \Omega(d\sqrt{\ln d})$, so Lemma~\ref{lem:mgf-tail} yields $\tau_2(D, R^2) = O\bigl(e^{-8\ln d}/(d^2 \ln d)\bigr) = O(d^{-10})$ and $(d+1)T_{\mathrm{iso}} = O(d \cdot d^{-5}) = O(d^{-4}) \ll u$. Setting $t = \alpha^2 = 2/3$ gives $\beta_1^2 = \frac{4t}{(1+t)^2} - O(u)$ and $\beta_2^2 = \frac{t^2}{(1+t)^2} - O(u)$, so~\eqref{eq:qmdc-simple-lb} becomes
+\[
+d^2\Bigl(\alpha_{\mathrm{EPR}}(d) - \frac{1}{d}\Bigr)
+\ge \frac{4t - t^2}{(1+t)^2} - O\!\left(\frac{\sqrt{\ln d}}{d}\right)
+= \frac{4}{5} - O\!\left(\frac{\sqrt{\ln d}}{d}\right),
+\]
+where optimality of $t = 2/3$ is certified by the exact SOS identity
+\[
+\frac{4}{5} - \frac{4t - t^2}{(1+t)^2} = \frac{(3t - 2)^2}{5(1+t)^2} \ge 0 \qquad (\forall t > 0),
+\]
+formalized in \texttt{thm1\_asymptotic\_sos\_identity} in Lean~4.36.0. This completes the proof of Theorem~\ref{thm:qmdc}.
+
+\begin{table}[t]
+\centering
+\caption{Exact-$\Q$ certified qudit EPR / gauge-flat Bell bounds (Theorem~\ref{thm:qmdc}, certificate \texttt{C04}). Excess gain $C_d := d^2(\alpha_{\mathrm{EPR}}(d) - 1/d)$ rises monotonically toward $4/5 = 0.80$, contrasting with the $O(1/d)$ decay of~\cite{Eri26qudit}.}
+\label{tab:thm1}
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$d$ & $1/d$ & Prior~\cite{Eri26qudit} & $\alpha_{\mathrm{EPR}}$ (MGF) & $C_d$ (MGF) & $\alpha_{\mathrm{EPR}}$ (exact $\chi^2_D$) & $(\alpha, R^2)$ (MGF) & Best margin vs.~\cite{Eri26qudit} \\
+\midrule
+3 & 0.333333 & 0.344389 & 0.347347 & 0.1261 & \textbf{0.350509} ($C_3{=}0.1545$) & $(0.46, 3.18)$ & $1.55\times$ ($1.27\times$ MGF) \\
+4 & 0.250000 & 0.256318 & \textbf{0.261787} & 0.1886 & --- & $(0.52, 2.48)$ & $1.87\times$ \\
+5 & 0.200000 & 0.203745 & 0.209706 & 0.2426 & \textbf{0.210932} ($C_5{=}0.2733$) & $(0.56, 2.13)$ & $2.92\times$ ($2.59\times$ MGF) \\
+6 & 0.166667 & --- & \textbf{0.174688} & 0.2887 & --- & $(0.59, 1.91)$ & --- \\
+7 & 0.142857 & --- & 0.149559 & 0.3283 & \textbf{0.150129} ($C_7{=}0.3563$) & $(0.62, 1.77)$ & --- \\
+8 & 0.125000 & --- & \textbf{0.130662} & 0.3624 & --- & $(0.64, 1.67)$ & --- \\
+10 & 0.100000 & $\approx 0.1008$ & \textbf{0.104176} & 0.4176 & --- & $(0.66, 1.53)$ & $\sim 5\times$ \\
+16 & 0.062500 & $\approx 0.06265$ & \textbf{0.064541} & 0.5225 & --- & $(0.71, 1.34)$ & $\sim 13\times$ \\
+32 & 0.031250 & $\approx 0.03128$ & \textbf{0.031873} & 0.6380 & --- & $(0.76, 1.18)$ & $\sim 20\times$ \\
+64 & 0.015625 & $\approx 0.01563$ & \textbf{0.015798} & 0.7103 & --- & $(0.78, 1.09)$ & $\sim 45\times$ \\
+100 & 0.010000 & $\approx 0.0100008$ & \textbf{0.010073} & 0.7397 & --- & $(0.80, 1.06)$ & $> 90\times$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{fig1_qmdc_scaling.pdf}
+\caption{Theorem~\ref{thm:qmdc}: (a)~Scaled excess $C_d = d^2(\alpha_{\mathrm{EPR}}(d) - 1/d)$ rising monotonically toward $4/5$, compared with the $O(1/d)$ decay of prior $\Theta(1/d^3)$ guarantees~\cite{Eri26qudit}; (b)~log-log exponent separation from slope $-3$ to slope $-2$.}
+\label{fig:qmdc}
+\end{figure}
+
+\section{Proof of Theorem~\ref{thm:general}: Constant-Factor Breakthrough for General Positive-Term Hamiltonians}
+
+Let $H = \sum_{e \in E} w_e P_e + \sum_{i \in V} h_i$ with arbitrary $P_e \succeq 0$ and $h_i \succeq 0$, and let $(G, \{\rho_i\}, \{\rho_{ij}\})$ solve the polynomial-time $2$-qudit locally consistent SDP~\eqref{eq:sdp} (with \emph{no} symmetry or matching constraints). We run the single pure product-state algorithm outputting $\bigotimes_{i \in V} \rho_i^{\mathrm{sq}}(\alpha, R)$ from Definition~\ref{def:sq-state}.
+
+\subsection{Exact \texorpdfstring{$5$}{5}-Term Isserlis Expansion and Algebraic Sign Cancellation}
+
+By spectral decomposition, every $P_e \succeq 0$ is a nonnegative linear combination of rank-one projectors $|\psi\rangle\langle\psi|$. Fix any rank-one projector $P_\psi = |\psi\rangle\langle\psi|$ on edge $e = (1,2)$. Since the rounding map $\rho_i^{\mathrm{sq}}(\alpha, R)$ is invariant under local unitary basis changes ($Z_i \mapsto U_i Z_i U_i^\dagger$ corresponds to an orthogonal rotation of $g_i$ preserving $\|g_i\|_2$), we may assume without loss of generality that $|\psi\rangle$ is in its Schmidt basis $|\psi\rangle = \sum_{k=0}^{d-1} \sqrt{s_k}\,|kk\rangle$ with $S = \mathrm{diag}(s_0,\dots,s_{d-1}) \succeq 0$, $\Tr S = 1$. Then $\Tr(P_\psi(A \otimes B)) = \Tr(S^{1/2} A S^{1/2} B^\top)$ for all $A, B \in M_d(\C)$.
+
+Expanding $\rho_1^{\mathrm{sq}} \otimes \rho_2^{\mathrm{sq}}$ and using sign symmetry ($g \mapsto -g$ kills odd moments) gives
+\begin{multline}\label{eq:gen-5term}
+d^2\,\E\bigl[\Tr(P_\psi(\rho_1^{\mathrm{sq}} \otimes \rho_2^{\mathrm{sq}}))\bigr]
+= 1 + \beta_2\bigl(\Tr(S\E[\tilde{Y}_1]) + \Tr(S\E[\tilde{Y}_2]^\top)\bigr) \\
++ \beta_1^2\,\E[\Tr(S^{1/2}\tilde{Z}_1 S^{1/2}\tilde{Z}_2^\top)]
++ \beta_2^2\,\E[\Tr(S^{1/2}\tilde{Y}_1 S^{1/2}\tilde{Y}_2^\top)].
+\end{multline}
+Let us evaluate the \emph{unclipped} version of all four nontrivial terms explicitly in terms of $x_e := \Tr(P_\psi \rho_{12})$, $s_{12} := d\bigl(\Tr(S\rho_1) + \Tr(S\rho_2^\top)\bigr)$, $E_{\mathrm{marg}} := \Tr(P_\psi(\rho_1 \otimes \rho_2)) = \Tr(S^{1/2}\rho_1 S^{1/2}\rho_2^\top) \ge 0$, and $\mu := \frac{d^2 - 4}{2 D} \in (0, 1/2)$ (so $\kappa_d = d\mu$):
+\begin{enumerate}
+\item \emph{Linear term:} Expanding $\rho_{12} = \frac{1}{d^2}(I\otimes I + \sum_a r_{1,a} F_a \otimes I + \sum_b r_{2,b} I \otimes F_b + \sum_{a,b} M_{ab} F_a \otimes F_b)$ and contracting with $P_\psi$ gives $d^2 x_e = 1 + (d\Tr(S\rho_1)-1) + (d\Tr(S\rho_2^\top)-1) + \sum_{a,b} M_{ab} \Tr(S^{1/2} F_a S^{1/2} F_b^\top)$, so
+\[
+\mathrm{lin} := \E[\Tr(S^{1/2} Z_1 S^{1/2} Z_2^\top)] = \frac{d^2 x_e - s_{12} + 1}{D}.
+\]
+\item \emph{$1$-local drift:} By Lemma~\ref{lem:ey-gue}(a), $\Tr(S\E[Y_1]) + \Tr(S\E[Y_2]^\top) = \mu\,(s_{12} - 2)$.
+\item \emph{Disconnected quadratic mean:} By Lemma~\ref{lem:ey-gue}(a),
+\begin{align*}
+y_{\mathrm{mean}} &:= \Tr(S^{1/2}\E[Y_1] S^{1/2}\E[Y_2]^\top)
+= d^2 \mu^2 \left(E_{\mathrm{marg}} - \frac{s_{12}}{d^2} + \frac{1}{d^2}\right) \\
+&= d^2 \mu^2 E_{\mathrm{marg}} - \mu^2 s_{12} + \mu^2
+\ge -\mu^2 s_{12} + \mu^2.
+\end{align*}
+\item \emph{Connected quadratic residue:} By Theorem~\ref{thm:isserlis-swap}(b), $q_{\mathrm{conn}}(S, M) \ge -q_2(d) := -\frac{d^2 + 4d}{D}$.
+\end{enumerate}
+
+Now sum the unclipped terms and group by $s_{12}$:
+\begin{align}
+&1 + \beta_2 \mu(s_{12}-2) + \beta_1^2\frac{d^2 x_e - s_{12} + 1}{D} + \beta_2^2(-\mu^2 s_{12} + \mu^2 - q_2(d)) \nonumber\\
+&\quad= (1 - \beta_2\mu)^2 + \frac{\beta_1^2}{D} - \beta_2^2 q_2(d) + \frac{\beta_1^2 d^2}{D} x_e
++ \Bigl(\beta_2 \mu(1 - \beta_2 \mu) - \frac{\beta_1^2}{D}\Bigr) s_{12}. \label{eq:cancel-step}
+\end{align}
+Whenever the parameter pair $(\alpha, R^2)$ satisfies the elementary positivity condition
+\begin{equation}\label{eq:s12-cond}
+\beta_2 \mu (1 - \beta_2 \mu) - \frac{\beta_1^2}{D} \ge 0,
+\end{equation}
+Lemma~\ref{lem:three-bounds}(c) ($s_{12} \ge 2 x_e$) applies with the favorable sign. Applying the algebraic identity $(1-m)^2 + 2m(1-m)x = (1-m)^2(1-x) + (1 - m^2)x$ (formalized in \texttt{thm2\_sign\_cancellation\_identity}) and noting $(d^2 - 2)/D + 1/D = 1$, the right-hand side of~\eqref{eq:cancel-step} simplifies cleanly to an affine function of $x_e$:
+\begin{equation}\label{eq:gen-unclipped-lb}
+\underbrace{(1 - \beta_2 \mu)^2 + \frac{\beta_1^2}{D} - \beta_2^2 q_2(d)}_{c_0^{\mathrm{uncl}}} \,(1 - x_e)
++ \underbrace{\Bigl(1 + \beta_1^2 - \beta_2^2\bigl(\mu^2 + q_2(d)\bigr)\Bigr)}_{c_1^{\mathrm{uncl}}} \, x_e.
+\end{equation}
+
+\subsection{Anisotropic Soft-Clipping Tail Bounds and \texorpdfstring{$1$}{1}-Local Fields}
+
+Because $\Sigma^{(i)}$ is now anisotropic (with $\|\Sigma^{(i)}\|_{\op} \le d$ by Lemma~\ref{lem:three-bounds}(a)), we bound the three soft-clipping errors in~\eqref{eq:gen-5term} via Lemma~\ref{lem:mgf-tail} with $L = d$, letting $\tau_1 := \E[(r_i^2 - R^2)_+]$ and $\tau_2 := \E[(r_i^2 - R^2)_+^2]$:
+
+\begin{lemma}[Anisotropic Soft-Clipping Tail Bounds]\label{lem:aniso-tail}
+Under the hypotheses of Theorem~\ref{thm:general}, with $T_{\mathrm{aniso}} := \beta_1^2 \frac{d\sqrt{\tau_2}}{R} + 2\beta_2 d \tau_1 + 2\beta_2^2 d^2\sqrt{\tau_2}\sqrt{1 + 2d/D}$:
+\begin{enumerate}
+\item[(a)] The total soft-clipping error in~\eqref{eq:gen-5term} is bounded in absolute value by $T_{\mathrm{aniso}}$.
+\item[(b)] For every rank-one $1$-local projector $h_i = |u\rangle\langle u|$,
+\[
+d^2\,\E[\Tr(h_i \rho_i^{\mathrm{sq}})] \ge d\bigl(1 - \beta_2\mu - \beta_2 d \tau_1\bigr)\,\Tr(h_i \rho_i).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Since $0 \preceq S \preceq I_d$ and $\Tr S = 1$, we have $\|S^{1/2} A\|_F \le \|A\|_F$ and $\|Y_i\|_F \le \|Z_i^2\|_F \le \|Z_i\|_F^2 = d r_i^2$.
+\begin{itemize}
+\item \emph{$1$-local drift error:} $|(1-\psi_1^2)\Tr(S Y_1)| \le (1-\psi_1^2)\|Y_1\|_F \le (1-\psi_1^2) d r_1^2 = d(r_1^2 - R^2)_+$. Taking expectations over both sites gives $\le 2 d \tau_1$.
+\item \emph{Linear error:} $|(1-\psi_1\psi_2)\Tr(S^{1/2}Z_1 S^{1/2}Z_2^\top)| \le ((1-\psi_1)+(1-\psi_2))\|Z_1\|_F\|Z_2\|_F = d((r_1-R)_+ r_2 + r_1(r_2-R)_+)$. By Cauchy--Schwarz and $\E[r_i^2] = 1$, its expectation is at most $2 d\sqrt{\E[(r_1-R)_+^2]} \le \frac{d\sqrt{\tau_2}}{R}$.
+\item \emph{Quadratic error:} $|(1-\psi_1^2\psi_2^2)\Tr(S^{1/2} Y_1 S^{1/2} Y_2^\top)| \le ((1-\psi_1^2)+(1-\psi_2^2)) d^2 r_1^2 r_2^2 = d^2\bigl((r_1^2-R^2)_+ r_2^2 + r_1^2(r_2^2-R^2)_+\bigr)$. Since $\E[r_i^4] = 1 + 2\Tr((\Sigma^{(i)})^2)/D^2 \le 1 + 2d/D$, Cauchy--Schwarz bounds its expectation by $2 d^2 \sqrt{\tau_2}\sqrt{1 + 2d/D}$.
+\end{itemize}
+Combining the three terms proves (a). For (b), $\E[\langle u|\rho_i^{\mathrm{sq}}|u\rangle] = \frac{1}{d}(1 + \beta_2\langle u|\E[\tilde{Y}_i]|u\rangle) \ge \frac{1}{d}\bigl(1 + \beta_2\mu(d\langle u|\rho_i|u\rangle - 1) - \beta_2 d \tau_1\bigr) = \frac{1 - \beta_2\mu - \beta_2 d\tau_1}{d} + \beta_2\mu\langle u|\rho_i|u\rangle$. Because $\langle u|\rho_i|u\rangle \in [0, 1]$ and $\beta_2\mu \ge 0$, multiplying by $d^2$ yields (b).
+\end{proof}
+
+Combining~\eqref{eq:gen-unclipped-lb} and Lemma~\ref{lem:aniso-tail}: whenever~\eqref{eq:s12-cond} holds and the intercept $c_0 := c_0^{\mathrm{uncl}} - T_{\mathrm{aniso}} \ge 0$, every $x_e \in (0, 1]$ satisfies $c_0(1-x_e) + c_1 x_e \ge c_1 x_e$ (where $c_1 := c_1^{\mathrm{uncl}} - T_{\mathrm{aniso}}$), so the single pure product state $\bigotimes_i \rho_i^{\mathrm{sq}}(\alpha, R)$ achieves global approximation ratio
+\begin{equation}\label{eq:gen-ratio}
+\alpha_{\mathrm{gen}}(d) \ge \frac{\min\bigl(c_1,\; d(1 - \beta_2\mu - \beta_2 d \tau_1)\bigr)}{d^2}.
+\end{equation}
+
+\subsection{Universal All-\texorpdfstring{$d$}{d} Schedules and Asymptotic Constant Factor \texorpdfstring{$37/21$}{37/21}}
+
+\paragraph{Proof of universal all-$d$ constant-factor bounds.}
+Set $\theta = c_\theta / d$ in Lemma~\ref{lem:mgf-tail} ($L = d$), so $2\theta L = 2 c_\theta$ and $\Lambda(\theta) = m(d)\bigl(c_\theta u - \frac{c_\theta^2}{1 - 2 c_\theta}\bigr)$ where $m(d) := D/d = d - 1/d$ is strictly increasing in $d$. Bounding $e^{-\Lambda} \le \frac{8!}{\Lambda^8} = \frac{40320}{\Lambda^8}$ and $e > \frac{27}{10}$ makes every term of $T_{\mathrm{aniso}}$, $q_2(d)$, and $1/\mu(d)$ strictly monotone for $d \ge d_0$ (all monotonicity lemmas are formalized in Lean~4.36.0: \texttt{mono\_mu\_and\_ub}, \texttt{mono\_qpen2}, \texttt{mono\_m\_inc}, \texttt{mono\_d\_over\_m\_dec}):
+\begin{itemize}
+\item \textbf{Schedule A ($d \ge 16$):} Fix $R^2 = 7/2$, $c_\theta = 1/3$, $\alpha = 9/20$. Then $\Lambda(\theta) = \frac{1}{2} m(d)$, $\beta_1 = 720/1367$, $\beta_2 = 162/1367$, $m(16) = 255/16$, $\mu(16) = 42/85$, $q_2(16) = 64/51$, and $C_{2,A} = \frac{4\cdot 40320\cdot 100\cdot 9\cdot 2^8}{729} \le 7140^2$. Using $\sqrt{7/2} \ge 187/100$ and $\sqrt{1 + 2/m(16)} = \sqrt{287/255} \le 107/100$, the three tail components satisfy $2 d \tau_1 < \frac{6}{1000}$, $\frac{d\sqrt{\tau_2}}{R} < \frac{6}{100}$, and $2 d^2\sqrt{\tau_2}\sqrt{1+2d/D} < \frac{39}{10}$ for all $d \ge 16$, giving $T_{\mathrm{aniso}} < \frac{8}{100}$ (exact upper bound $0.07056$), $\mathrm{coeff}_{s_{12}} > 0.05403 > 0$, $c_0 > 0.797 > 0$, $c_{\text{1-loc}} > 2$, and $c_1 > 1.18618 > \frac{11}{10}$ (all verified directly in exact integer arithmetic in Lean~4.36.0: \texttt{thm2\_schedA\_tail\_components} and \texttt{thm2\_schedA\_c0\_pos\_and\_c1\_gt\_11\_10}).
+\item \textbf{Schedule B ($d \ge 30$):} Fix $R^2 = 3$, $c_\theta = 3/10$, $\alpha = 1/2$. Then $\Lambda(\theta) = \frac{3}{8} m(d)$, $\beta_1 = 4/7$, $\beta_2 = 1/7$, $m(30) = 899/30$, $\mu(30) = 448/899$, $q_2(30) = 1020/899$, and $C_{2,B} = \frac{4\cdot 40320\cdot 100^2\cdot 8^8}{729\cdot 9\cdot 3^8} \le 25072^2$. Using $\sqrt{3} \ge 173/100$ and $\sqrt{1 + 2/m(30)} = \sqrt{959/899} \le 104/100$, the three tail components satisfy $2 d\tau_1 < \frac{1}{1000}$, $\frac{d\sqrt{\tau_2}}{R} < \frac{19}{1000}$, and $2 d^2\sqrt{\tau_2}\sqrt{1+2d/D} < \frac{195}{100}$ for all $d \ge 30$, giving $T_{\mathrm{aniso}} < \frac{47}{1000}$ (exact upper bound $0.04557$), $\mathrm{coeff}_{s_{12}} > 0.06575 > 0$, $c_0 > 0.793 > 0$, $c_{\text{1-loc}} > 2$, and $c_1 > 1.25298 > \frac{5}{4}$ (Lean~4.36.0: \texttt{thm2\_schedB\_tail\_components} and \texttt{thm2\_schedB\_c0\_pos\_and\_c1\_gt\_5\_4}).
+\end{itemize}
+Together with the exact-$\Q$ finite-$d$ certificates for $d = 3,\dots,15$ (Table~\ref{tab:thm2}, certificate \texttt{C06}), this proves Part~1 of Theorem~\ref{thm:general}.
+
+\paragraph{Proof of asymptotic constant factor $37/21$.}
+Choose $u := R^2 - 1 = 10\,\sqrt{\frac{\ln d}{d}} = \sqrt{\frac{100 \ln d}{d}}$, so $u^2 = \frac{100 \ln d}{d}$, and set $\theta = \frac{\sqrt{1+2u}-1}{2 d \sqrt{1+2u}}$ in Lemma~\ref{lem:mgf-tail} ($L = d$). Using $\sqrt{1+2u} - 1 \ge \frac{u}{\sqrt{1+2u}}$ and $m(d) = d - 1/d$, we obtain
+\[
+\Lambda(\theta) = \frac{m(d)}{4}\bigl(\sqrt{1+2u} - 1\bigr)^2 \ge \frac{(d - d^{-1}) u^2}{4(1 + 2u)} = \frac{25(1 - d^{-2})}{1 + 2u}\ln d \ge 20 \ln d
+\]
+for all sufficiently large $d$. Since $D\theta = \Omega(m(d)\, u) = \Omega(\sqrt{d\ln d})$, Lemma~\ref{lem:mgf-tail} yields $\tau_1 = O(d^{-20}/\sqrt{d\ln d}) = O(d^{-20})$, $\tau_2 = O(d^{-20}/(d\ln d)) = O(d^{-21})$, and hence $T_{\mathrm{aniso}} = O(d^2 \sqrt{\tau_2} + d \tau_1) = O(d^{-17/2}) \ll u$. Fix $t = \alpha^2 = 8/13$. Then $\mu = \frac{1}{2} - O(d^{-2})$, $q_2(d) = 1 + O(d^{-1})$, $\beta_2\mu(1-\beta_2\mu) - \beta_1^2/D \to \frac{8}{42}(1-\frac{8}{42}) > 0$, $c_0 \to (1 - \frac{4}{21})^2 - (\frac{8}{21})^2 = \frac{225}{441} > 0$, and~\eqref{eq:gen-ratio} gives
+\[
+d^2 \alpha_{\mathrm{gen}}(d)
+\ge 1 + \frac{4t - \frac{5}{4}t^2}{(1+t)^2} - O\!\left(\sqrt{\frac{\ln d}{d}}\right)
+= \frac{37}{21} - O\!\left(\sqrt{\frac{\ln d}{d}}\right).
+\]
+Global optimality of $t = 8/13$ is certified by the exact SOS identity
+\[
+\frac{37}{21} - \left(1 + \frac{4t - \frac{5}{4}t^2}{(1+t)^2}\right) = \frac{(13t - 8)^2}{84(1+t)^2} \ge 0 \qquad (\forall t > 0),
+\]
+formalized in \texttt{thm2\_asymptotic\_sos\_identity} in Lean~4.36.0. This completes the proof of Theorem~\ref{thm:general}.
+
+\begin{table}[t]
+\centering
+\caption{Exact-$\Q$ certified general positive-term $2$-local qudit bounds (Theorem~\ref{thm:general}, certificate \texttt{C06}). The dimensionless factor $c(d) = d^2\alpha_{\mathrm{gen}}(d)$ grows monotonically from $1.1086$ ($d=3$) toward $37/21 \approx 1.7619$, whereas prior bounds decay back to $1$.}
+\label{tab:thm2}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$d$ & $1/d^2$ & Prior~\cite{Eri26qudit} ($c_{\text{prior}}$) & $\alpha_{\mathrm{gen}}(d)$ (this work) & $c(d) = d^2\alpha_{\mathrm{gen}}(d)$ & $(\alpha, R^2, c_\theta)$ \\
+\midrule
+3 & 0.111111 & 0.124158 (1.1174) & 0.123178 & \textbf{1.10860} & $(0.32, 6.85, 0.36)$ \\
+4 & 0.062500 & 0.067924 (1.0868) & \textbf{0.070593} & \textbf{1.12949} & $(0.35, 5.85, 0.35)$ \\
+5 & 0.040000 & $\approx 0.04114$ (1.0286) & \textbf{0.045805} & \textbf{1.14513} & $(0.37, 5.30, 0.34)$ \\
+6 & 0.027778 & $\approx 0.02844$ (1.0238) & \textbf{0.032178} & \textbf{1.15844} & $(0.38, 4.95, 0.34)$ \\
+8 & 0.015625 & $\approx 0.01590$ (1.0179) & \textbf{0.018425} & \textbf{1.17924} & $(0.40, 4.45, 0.33)$ \\
+10 & 0.010000 & $\approx 0.01014$ (1.0143) & \textbf{0.011958} & \textbf{1.19582} & $(0.42, 4.10, 0.32)$ \\
+16 & 0.003906 & $\approx 0.00394$ (1.0089) & \textbf{0.004816} & \textbf{1.23305} & $(0.45, 3.50, 0.31)$ \\
+20 & 0.002500 & $\approx 0.00252$ (1.0071) & \textbf{0.003129} & \textbf{1.25164} & $(0.47, 3.25, 0.30)$ \\
+30 & 0.001111 & $\approx 0.001116$ (1.0048) & \textbf{0.001430} & \textbf{1.28708} & $(0.50, 2.89, 0.29)$ \\
+64 & 0.000244 & $\approx 0.000245$ (1.0022) & \textbf{0.000331} & \textbf{1.35697} & $(0.56, 2.34, 0.23)$ \\
+100 & 0.000100 & $\approx 0.0001001$ (1.0014) & \textbf{0.000140} & \textbf{1.40041} & $(0.59, 2.08, 0.214)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{fig2_general_constant_factor.pdf}
+\caption{Theorem~\ref{thm:general}: (a)~Constant factor $c(d) = d^2\alpha_{\mathrm{gen}}(d)$ rising monotonically toward $37/21 \approx 1.7619$, compared with the decaying $1 + 1/(7d)$ curve of~\cite{Eri26qudit}; (b)~exact SOS-certified asymptotic objective profiles for Theorems~\ref{thm:qmdc} and~\ref{thm:general}.}
+\label{fig:general}
+\end{figure}
+
+\section{Proof of Theorem~\ref{thm:sharp}: Sharpness via Symplectic Singlets and Open Frontiers}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+Fix an even integer $d = 2m \ge 2$ and let $J := \bigoplus_{k=1}^m \begin{psmallmatrix}0 & 1 \\ -1 & 0\end{psmallmatrix} \in O(d)$, so $J^\top = -J$ and $J^2 = -I_d$. For the physical maximally entangled state $|\Phi_J\rangle = (J \otimes I_d)|\Phi_d\rangle = d^{-1/2}\sum_{i,j} J_{ij} |ij\rangle$,~\eqref{eq:bell-trace} gives correlation matrix $(O_J)_{ab} = \frac{1}{d}\Tr(J^\top F_a J F_b^\top) \in O(D)$, while $(O_{I_d})_{ab} = \frac{1}{d}\Tr(F_a F_b^\top) \in O(D)$ is symmetric orthogonal.
+
+\paragraph{Part (a): Degree-$2$ SDP witness $M = M_J^{\mathrm{SDP}} := O_J O_{I_d} \in O(D)$.}
+Because both $O_J$ and $O_{I_d}$ are orthogonal, $M_J^{\mathrm{SDP}} \in O(D)$ has $\|M_J^{\mathrm{SDP}}\|_{\op} = 1$, $\Tr(M_J^{\mathrm{SDP}}(M_J^{\mathrm{SDP}})^\top) = D$, and $\begin{psmallmatrix}I_D & M_J^{\mathrm{SDP}} \\ (M_J^{\mathrm{SDP}})^\top & I_D\end{psmallmatrix} \succeq 0$. Its entries are $(M_J^{\mathrm{SDP}})_{ab} = \frac{1}{d}\Tr(J^\top F_a J F_b) = \frac{1}{d}\Tr(J F_a^\top J^\top F_b^\top)$ (using $\Tr(X) = \Tr(X^\top)$ and $J^\top = -J$). Hence:
+\begin{enumerate}
+\item \emph{$C_a$, $K$, and $T_2$:} By completeness of $\{F_b^\top\}$, $C_a = \sum_b (M_J^{\mathrm{SDP}})_{ab} F_b^\top = J F_a^\top J^\top$. Therefore
+\begin{align*}
+K &= \sum_{a=1}^D F_a \otimes (J F_a^\top J^\top)
+= (I_d \otimes J)\left(\sum_{a=1}^D F_a \otimes F_a^\top\right)(I_d \otimes J^\top) \\
+&= (I_d \otimes J)\bigl(d^2 |\Phi_d\rangle\langle\Phi_d| - I_{d^2}\bigr)(I_d \otimes J^\top)
+= d^2 |\Phi_J\rangle\langle\Phi_J| - I_{d^2},
+\end{align*}
+since $(I_d \otimes J)|\Phi_d\rangle = (J^\top \otimes I_d)|\Phi_d\rangle = -|\Phi_J\rangle$. (Equivalently, $\frac{1}{d^2}(I_{d^2} + \sum_{a,b} (M_J^{\mathrm{SDP}})_{ab} F_a \otimes F_b) = \frac{1}{d^2}(I_{d^2} + K^{\top_2}) = (|\Phi_J\rangle\langle\Phi_J|)^{\top_2}$.) Because $J^\top = -J$, $|\Phi_J\rangle$ is antisymmetric ($\SWAP|\Phi_J\rangle = -|\Phi_J\rangle$). Squaring $K$ gives $K^2 = (d^4 - 2 d^2)|\Phi_J\rangle\langle\Phi_J| + I_{d^2}$, and multiplying by $\SWAP$ ($\Tr\SWAP = d$) yields $T_2 = \Tr(K^2\,\SWAP) = -(d^4 - 2 d^2) + d = -d^4 + 2 d^2 + d$.
+\item \emph{Positive term $T_3$:} Using the completeness tensor~\eqref{eq:completeness} in indices,
+\begin{align*}
+\left(\sum_{a=1}^D F_a C_a\right)_{im}
+&= \sum_{a,j,k,l} (F_a)_{ij} J_{jk} (F_a)_{lk} J^\top_{lm}
+= \sum_{j,k,l} (d\,\delta_{ik}\delta_{jl} - \delta_{ij}\delta_{kl}) J_{jk} J^\top_{lm} \\
+&= d\,(J^\top J^\top)_{im} - (J J^\top)_{im}
+= -(d + 1)\delta_{im},
+\end{align*}
+since $J^\top J^\top = J^2 = -I_d$ and $J J^\top = I_d$. Hence $T_3 = \|-(d+1)I_d\|_F^2 = d(d+1)^2$.
+\item \emph{Exact residue:} Substituting $T_2$, $T_3$, and $-2 d \Tr(M_J^{\mathrm{SDP}}(M_J^{\mathrm{SDP}})^\top) = -2 d D$ into~\eqref{eq:iso-floor},
+\begin{align*}
+q_{\mathrm{conn}}(I_d/d, O_J O_{I_d})
+&= \frac{(-d^3 + 2d + 1) + (d+1)^2 - 2(d^2 - 1)}{(d^2 - 1)^2} \\
+&= \frac{-(d+1)(d^2 - 4)}{(d^2 - 1)^2}
+= -\frac{d^2 - 4}{(d - 1)(d^2 - 1)},
+\end{align*}
+whose numerator factorization is formalized in \texttt{symplectic\_singlet\_numerator\_identity}. Since $(d+2)(d-1) - (d^2-4) = d+2 > 0$, the gap above $-\frac{d+2}{d^2-1}$ is $\frac{d+2}{(d-1)(d^2-1)} = \frac{1}{d^2} + O(d^{-3})$.
+\end{enumerate}
+
+\paragraph{Part (b): Physical symplectic singlet $|\Phi_J\rangle\langle\Phi_J|$ ($M = O_J$).}
+For $M = O_J$, completeness gives $C_a = \sum_b (O_J)_{ab} F_b^\top = J^\top F_a J$ (without transposing $F_a$). Applying~\eqref{eq:completeness} directly gives
+\[
+K = \sum_{a=1}^D F_a \otimes (J^\top F_a J)
+= (I_d \otimes J^\top)(d\,\SWAP - I_{d^2})(I_d \otimes J)
+= d(I_d \otimes J^\top)\,\SWAP\,(I_d \otimes J) - I_{d^2}.
+\]
+Squaring $K$ gives $K^2 = (d^2 + 1) I_{d^2} - 2 d(I_d \otimes J^\top)\,\SWAP\,(I_d \otimes J)$. Multiplying by $\SWAP$ and using $\Tr\bigl((I_d \otimes J^\top)\,\SWAP\,(I_d \otimes J)\,\SWAP\bigr) = |\Tr(J)|^2 = 0$ (since $J$ is skew-symmetric, $\Tr(J) = 0$) yields $T_2 = \Tr(K^2\,\SWAP) = d(d^2 + 1)$. Meanwhile, by~\eqref{eq:casimir-adjoint},
+\[
+\sum_{a=1}^D F_a C_a = \left(\sum_{a=1}^D F_a J^\top F_a\right) J = \bigl(d\,\Tr(J^\top) I_d - J^\top\bigr) J = -J^\top J = -I_d,
+\]
+so $T_3 = \|-I_d\|_F^2 = d$. Substituting into~\eqref{eq:iso-floor} gives
+\[
+q_{\mathrm{conn}}(I_d/d, O_J)
+= \frac{d(d^2 + 1) + d - 2 d(d^2 - 1)}{d(d^2 - 1)^2}
+= -\frac{d^2 - 4}{(d^2 - 1)^2}
+= -\frac{1}{d^2} + O\!\left(\frac{1}{d^4}\right),
+\]
+formalized in \texttt{phys\_symplectic\_singlet\_numerator\_identity} in Lean~4.36.0.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\linewidth]{fig3_symplectic_sharpness.pdf}
+\caption{Theorem~\ref{thm:sharp}: Scaled negative quadratic residue $-d\cdot q_{\mathrm{conn}}(I_d/d, M)$ comparing the universal Isserlis--SWAP bound $\frac{d(d+2)}{d^2-1}$, the degree-$2$ SDP partial-transpose witness $O_J O_{I_d}$ (matching leading order $-1/d$), and the physical symplectic singlet $|\Phi_J\rangle$ ($O_J$, decaying as $O(1/d^2)$).}
+\label{fig:sharp}
+\end{figure}
+
+\begin{remark}[Remaining Open Frontiers]
+Theorem~\ref{thm:sharp} establishes a sharp separation between our two SDP relaxations. On the Gram-only isotropic relaxation $\mathrm{SDP}_{\mathrm{Gram}}$~\eqref{eq:sdp-gram} ($\|M\|_{\op} \le 1$, without $2$-qudit local positivity $\rho_{ij} \succeq 0$), Part~(a) proves that $-\frac{1}{d} + O(d^{-2})$ is the exact leading-order worst-case quadratic residue of the \emph{uniform} (overlap-agnostic) Isserlis--SWAP floor over $\|M\|_{\op} \le 1$, so $4/5$ is the sharp asymptotic constant obtainable from a uniform floor on $\mathrm{SDP}_{\mathrm{Gram}}$ (note that the witness $O_J O_{I_d}$ itself has $\Tr(M O_{I_d}^\top) = -(d+1)$, corresponding to $x_e < 0$, rather than the critical point $x_e = 1/d$). Moreover, Part~(b) shows that the physical symplectic singlet $|\Phi_J\rangle\langle\Phi_J|$ (which is feasible for $\mathrm{SDP}_{\mathrm{loc}}$~\eqref{eq:sdp}) suffers only an $O(1/d^2)$ residue---a full factor of $d$ smaller than its non-PSD partial transpose $(|\Phi_J\rangle\langle\Phi_J|)^{\top_2}$. This raises two concrete open questions: (i) whether conditioning the Isserlis--SWAP floor on $x_e = 1/d$ or imposing $2$-qudit local positivity $\rho_{ij} \succeq 0$ on isotropic marginals improves the quadratic floor from $-\Theta(1/d)$ to $-O(1/d^2)$ (lifting Theorem~\ref{thm:qmdc}'s asymptotic constant from $4/5$ to $1$), and whether higher-degree spectral rounding (such as Gibbs/softmax $\rho_i \propto e^{\beta Z_i}$ or pure top-eigenvector rounding, whose GUE Hermite slope reaches $c_1^2 \to 4$) pushes further; and (ii) whether $1/d + \Theta(1/d^3)$ can be lifted to $1/d + \Omega(1/d^2)$ for \emph{non-flat arbitrary-frame} Bell Hamiltonians $H = \sum_e w_e |\Phi_{U_e}\rangle\langle\Phi_{U_e}|$ on non-flat-holonomy graphs, where anisotropic marginals prevent $B_d$-twirling.
+\end{remark}
+
+\section{Formal Verification and Reproducibility}
+
+All theoretical claims, rational certificates, and universal all-$d$ arithmetic bounds are backed by a three-tier verification artifact whose scope is delineated precisely below:
+\begin{enumerate}
+\item \textbf{AST-Audited Zero-Float Exact-$\Q$ Certifier (\texttt{src/verify\_zero\_float.py}, \texttt{C00}--\texttt{C09}):} Uses exclusively Python integers and \texttt{fractions.Fraction} (zero floating-point literals, zero \texttt{math}/\texttt{numpy}/\texttt{scipy}/\texttt{decimal} imports, verified by its own AST gate \texttt{C09}). Certifies: exact $\Q(i)$ Gell-Mann completeness, adjoint, and GUE fourth-moment identities (\texttt{C00}, $d=2..5$); exact $B_d$-twirling over all $2^d d!$ signed permutations (\texttt{C01}, $d=2,3,4$); exact anisotropic $\E[Y_1]$, Schmidt--marginal, purity, and both Theorem~\ref{thm:sharp} symplectic identities ($O_J O_{I_d}$ and $O_J$, \texttt{C02}--\texttt{C03}); all finite-$d$ bounds in Tables~\ref{tab:thm1} and~\ref{tab:thm2} including exact $\chi^2_D$ odd-$d$ polynomials (\texttt{C04}, \texttt{C06}); all four universal all-$d$ polynomial schedules (\texttt{C05}, \texttt{C07}); and the SOS asymptotic optimums $4/5$ and $37/21$ (\texttt{C08}).
+\item \textbf{Independent Monte Carlo \& Adversarial Test Suite (\texttt{src/independent\_check.py}, \texttt{tests/test\_adversarial.py}):} $11/11$ \texttt{pytest} checks (\texttt{pytest -v -W error}) independently verify deterministic PSD/unit-trace compliance of $\rho_i^{\mathrm{sq}}(\alpha, R)$ across thousands of sampled instances, empirical agreement with Theorems~\ref{thm:qmdc}--\ref{thm:sharp} (both $O_J O_{I_d}$ and $O_J$), randomized adversarial checks of Lemma~\ref{lem:three-bounds} and Theorem~\ref{thm:isserlis-swap}, gauge-flat unitary invariance, and MGF domination of exact $\chi^2_D$ tails.
+\item \textbf{Standalone \texttt{Init}-Only Lean~4.36.0 Formalization (\texttt{lean/QuditD2Breakthrough.lean}):} Compiles cleanly under \texttt{lean -DwarningAsError=true} with zero external dependencies (\texttt{0 Mathlib}), \texttt{0 sorryAx}, \texttt{0 native\_decide}, and \texttt{0 Classical.choice}. Specifically, this formal layer machine-checks all scalar SOS optimality identities ($4/5$ and $37/21$), both Theorem~\ref{thm:sharp} closed-form numerator factorizations and floor dominance, the GUE fourth-moment arithmetic identity, the $2$-point matching endpoint identity, the Theorem~\ref{thm:general} sign-cancellation identity, all six all-$d$ monotonicity lemmas, and all four universal all-$d$ rational-tail inequalities ($d \ge 7$, $d \ge 17$, $d \ge 16$, $d \ge 30$). The operator-algebraic, Banach-lift, and Gaussian-moment steps are proved analytically in Sections~2--6 and independently verified over exact $\Q(i)$ and Monte Carlo in tiers~1 and~2.
+\end{enumerate}
+
+\begin{thebibliography}{10}
+
+\bibitem{AGM20}
+A.~Anshu, D.~Gosset, and K.~Morenz,
+\emph{Beyond product state approximations for a quantum analogue of Max Cut},
+in Proc.\ TQC 2020, LIPIcs~158, 7:1--7:15 (2020), arXiv:2003.14394.
+
+\bibitem{CJK+23}
+C.~Carlson, Z.~Jorquera, A.~Kolla, S.~Kordonowy, and S.~Wayland,
+\emph{Approximation algorithms for Quantum Max-$d$-Cut},
+arXiv:2309.10957 (2023).
+
+\bibitem{Eri26qubit}
+L.~Eriksson,
+\emph{Surpassing the $1/2$ barrier for general positive-term $2$-local quantum Hamiltonians with arbitrary $1$-local fields},
+\texttt{ARR-2026-208THEF7BK9J1B7M} (2026).
+
+\bibitem{Eri26qudit}
+L.~Eriksson,
+\emph{Surpassing the $1/d$ and $1/d^2$ barriers for $2$-local qudit Hamiltonians across all local dimensions $d \ge 2$},
+\texttt{ARR-2026-71JWR68PWD9XCSRJ} (2026).
+
+\bibitem{GK12}
+S.~Gharibian and J.~Kempe,
+\emph{Approximation algorithms for QMA-complete problems},
+SIAM J.\ Comput.\ 41(4), 1028--1050 (2012).
+
+\bibitem{GP19}
+S.~Gharibian and O.~Parekh,
+\emph{Almost optimal classical approximation algorithms for a quantum generalization of Max-Cut},
+in Proc.\ APPROX/RANDOM 2019, LIPIcs~145, 31:1--31:17 (2019), arXiv:1909.08846.
+
+\bibitem{JKK+26}
+Z.~Jorquera, A.~Kolla, S.~Kordonowy, J.~S.~Sandhu, and S.~Wayland,
+\emph{Monogamy of entanglement bounds and improved approximation algorithms for qudit Hamiltonians},
+Quantum 10, 2088 (April 2026), arXiv:2410.15544.
+
+\bibitem{KSV26}
+I.~Klep, T.~\v{S}trekelj, and J.~Vol\v{c}i\v{c},
+\emph{Quantum Max $d$-Cut via qudit swap operators},
+Quantum (September 2026), arXiv:2503.20942.
+
+\bibitem{LP24}
+E.~Lee and O.~Parekh,
+\emph{An improved Quantum Max Cut approximation via maximum matching},
+in Proc.\ ICALP 2024, arXiv:2401.03616 (2024).
+
+\bibitem{PR82}
+M.~W.~Padberg and M.~R.~Rao,
+\emph{Odd minimum cut-sets and $b$-matchings},
+Math.\ Oper.\ Res.\ 7(1), 67--80 (1982).
+
+\bibitem{PT22}
+O.~Parekh and K.~Thompson,
+\emph{An optimal product-state approximation for $2$-local quantum Hamiltonians with positive terms},
+in Proc.\ ICALP 2022, LIPIcs~229, 102:1--102:17 (2022), arXiv:2206.08342.
+
+\end{thebibliography}
+
+\end{document}
